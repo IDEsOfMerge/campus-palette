@@ -17,7 +17,7 @@
 ![heritage](https://img.shields.io/badge/collegiate_heritage-1096%E2%80%931974-1D4F91?style=flat-square)
 [![explorer](https://img.shields.io/badge/live_explorer-interactive_workbench-005493?style=flat-square)](https://idesofmerge.github.io/campus-palette/)
 [![build](https://github.com/IDEsOfMerge/campus-palette/actions/workflows/build.yml/badge.svg)](https://github.com/IDEsOfMerge/campus-palette/actions/workflows/build.yml)
-![version](https://img.shields.io/badge/version-1.1.0-192E56?style=flat-square)
+![version](https://img.shields.io/badge/version-1.1.1-192E56?style=flat-square)
 ![themes](https://img.shields.io/badge/themes-120-4F2683?style=flat-square)
 ![universities](https://img.shields.io/badge/universities-60-00693E?style=flat-square)
 ![contrast](https://img.shields.io/badge/WCAG_AA-100%25_(2400%2F2400)-2A5F25?style=flat-square)
@@ -238,13 +238,13 @@ positron --install-extension idesofmerge.campus-palette
 
 ## Packaging & installing locally
 
-Download `campus-palette-1.1.0.vsix` from the [GitHub Releases](https://github.com/IDEsOfMerge/campus-palette/releases) page, or build it locally from this repository root:
+Download `campus-palette-1.1.1.vsix` from the [GitHub Releases](https://github.com/IDEsOfMerge/campus-palette/releases) page, or build it locally from this repository root:
 
 ```sh
 npm run package
-code --install-extension campus-palette-1.1.0.vsix
+code --install-extension campus-palette-1.1.1.vsix
 # or in Positron:
-positron --install-extension campus-palette-1.1.0.vsix
+positron --install-extension campus-palette-1.1.1.vsix
 ```
 
 Or launch an Extension Development Host without packaging:

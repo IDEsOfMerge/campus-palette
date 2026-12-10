@@ -4,7 +4,7 @@ All notable changes to **Campus Palette** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.1] — 2026-12-09
 
 ### Changed
 - **Neutral Collegiate Grouping Names**: Renamed two collegiate groupings across all palettes, metadata, QuickPick, Interactive Explorer, README catalog, color-science CSVs/R scripts, and visualizations:
