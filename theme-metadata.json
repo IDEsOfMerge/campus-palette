@@ -22,7 +22,7 @@
     "accentStatusBar": "#A51C30",
     "metrics": {
       "fgBg": 15.84,
-      "fgLc": 96.8,
+      "fgDeltaL": 0.751,
       "commentBg": 6.15,
       "sidebarFgBg": 14.01,
       "minSyntaxCr": 6.02,
@@ -104,7 +104,7 @@
     "accentStatusBar": "#75061C",
     "metrics": {
       "fgBg": 14.07,
-      "fgLc": 89.1,
+      "fgDeltaL": 0.714,
       "commentBg": 6.19,
       "sidebarFgBg": 13.31,
       "minSyntaxCr": 5.57,
@@ -186,7 +186,7 @@
     "accentStatusBar": "#00356B",
     "metrics": {
       "fgBg": 15.97,
-      "fgLc": 97.5,
+      "fgDeltaL": 0.754,
       "commentBg": 6.16,
       "sidebarFgBg": 14.05,
       "minSyntaxCr": 5.44,
@@ -268,7 +268,7 @@
     "accentStatusBar": "#00356B",
     "metrics": {
       "fgBg": 14.31,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.72,
       "commentBg": 6.31,
       "sidebarFgBg": 13.5,
       "minSyntaxCr": 4.8,
@@ -350,7 +350,7 @@
     "accentStatusBar": "#011F5B",
     "metrics": {
       "fgBg": 15.84,
-      "fgLc": 97,
+      "fgDeltaL": 0.751,
       "commentBg": 6.08,
       "sidebarFgBg": 13.94,
       "minSyntaxCr": 5.44,
@@ -432,7 +432,7 @@
     "accentStatusBar": "#011F5B",
     "metrics": {
       "fgBg": 14.53,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.728,
       "commentBg": 6.4,
       "sidebarFgBg": 13.72,
       "minSyntaxCr": 5.71,
@@ -514,7 +514,7 @@
     "accentStatusBar": "#E77500",
     "metrics": {
       "fgBg": 15.96,
-      "fgLc": 97.3,
+      "fgDeltaL": 0.754,
       "commentBg": 6.17,
       "sidebarFgBg": 13.99,
       "minSyntaxCr": 5.37,
@@ -596,7 +596,7 @@
     "accentStatusBar": "#602D00",
     "metrics": {
       "fgBg": 14.33,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.722,
       "commentBg": 6.29,
       "sidebarFgBg": 13.5,
       "minSyntaxCr": 5.68,
@@ -678,7 +678,7 @@
     "accentStatusBar": "#1D4F91",
     "metrics": {
       "fgBg": 16.1,
-      "fgLc": 97.9,
+      "fgDeltaL": 0.757,
       "commentBg": 6.16,
       "sidebarFgBg": 14.17,
       "minSyntaxCr": 5.47,
@@ -760,7 +760,7 @@
     "accentStatusBar": "#053B7B",
     "metrics": {
       "fgBg": 14.23,
-      "fgLc": 89.7,
+      "fgDeltaL": 0.719,
       "commentBg": 6.25,
       "sidebarFgBg": 13.42,
       "minSyntaxCr": 5.6,
@@ -842,7 +842,7 @@
     "accentStatusBar": "#4E3629",
     "metrics": {
       "fgBg": 15.61,
-      "fgLc": 95.9,
+      "fgDeltaL": 0.746,
       "commentBg": 6.07,
       "sidebarFgBg": 13.78,
       "minSyntaxCr": 5.85,
@@ -924,7 +924,7 @@
     "accentStatusBar": "#4E3629",
     "metrics": {
       "fgBg": 14.14,
-      "fgLc": 89.3,
+      "fgDeltaL": 0.715,
       "commentBg": 6.21,
       "sidebarFgBg": 13.29,
       "minSyntaxCr": 5.59,
@@ -1006,7 +1006,7 @@
     "accentStatusBar": "#00693E",
     "metrics": {
       "fgBg": 15.98,
-      "fgLc": 97.6,
+      "fgDeltaL": 0.754,
       "commentBg": 6.1,
       "sidebarFgBg": 14.05,
       "minSyntaxCr": 5.41,
@@ -1088,7 +1088,7 @@
     "accentStatusBar": "#004A2A",
     "metrics": {
       "fgBg": 13.93,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.709,
       "commentBg": 6.12,
       "sidebarFgBg": 13.01,
       "minSyntaxCr": 5.48,
@@ -1170,7 +1170,7 @@
     "accentStatusBar": "#B31B1B",
     "metrics": {
       "fgBg": 15.87,
-      "fgLc": 96.9,
+      "fgDeltaL": 0.752,
       "commentBg": 6.16,
       "sidebarFgBg": 14,
       "minSyntaxCr": 5.96,
@@ -1252,7 +1252,7 @@
     "accentStatusBar": "#76090B",
     "metrics": {
       "fgBg": 14.11,
-      "fgLc": 89,
+      "fgDeltaL": 0.715,
       "commentBg": 6.2,
       "sidebarFgBg": 13.35,
       "minSyntaxCr": 5.63,
@@ -1334,7 +1334,7 @@
     "accentStatusBar": "#242424",
     "metrics": {
       "fgBg": 15.99,
-      "fgLc": 97.4,
+      "fgDeltaL": 0.755,
       "commentBg": 6.17,
       "sidebarFgBg": 14.11,
       "minSyntaxCr": 5.97,
@@ -1416,7 +1416,7 @@
     "accentStatusBar": "#242424",
     "metrics": {
       "fgBg": 14.38,
-      "fgLc": 89.7,
+      "fgDeltaL": 0.723,
       "commentBg": 6.35,
       "sidebarFgBg": 13.57,
       "minSyntaxCr": 4.81,
@@ -1498,7 +1498,7 @@
     "accentStatusBar": "#C81428",
     "metrics": {
       "fgBg": 15.84,
-      "fgLc": 96.9,
+      "fgDeltaL": 0.751,
       "commentBg": 6.16,
       "sidebarFgBg": 13.98,
       "minSyntaxCr": 5.43,
@@ -1580,7 +1580,7 @@
     "accentStatusBar": "#760713",
     "metrics": {
       "fgBg": 14.24,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.719,
       "commentBg": 6.2,
       "sidebarFgBg": 13.49,
       "minSyntaxCr": 5.63,
@@ -1662,7 +1662,7 @@
     "accentStatusBar": "#1E3765",
     "metrics": {
       "fgBg": 15.88,
-      "fgLc": 97.2,
+      "fgDeltaL": 0.752,
       "commentBg": 6.1,
       "sidebarFgBg": 14.07,
       "minSyntaxCr": 5.46,
@@ -1744,7 +1744,7 @@
     "accentStatusBar": "#1E3765",
     "metrics": {
       "fgBg": 14.34,
-      "fgLc": 89.6,
+      "fgDeltaL": 0.722,
       "commentBg": 6.31,
       "sidebarFgBg": 13.52,
       "minSyntaxCr": 4.88,
@@ -1826,7 +1826,7 @@
     "accentStatusBar": "#002452",
     "metrics": {
       "fgBg": 15.7,
-      "fgLc": 96.4,
+      "fgDeltaL": 0.748,
       "commentBg": 6.04,
       "sidebarFgBg": 13.84,
       "minSyntaxCr": 5.42,
@@ -1908,7 +1908,7 @@
     "accentStatusBar": "#002452",
     "metrics": {
       "fgBg": 14.47,
-      "fgLc": 90.1,
+      "fgDeltaL": 0.725,
       "commentBg": 6.31,
       "sidebarFgBg": 13.63,
       "minSyntaxCr": 4.79,
@@ -1990,7 +1990,7 @@
     "accentStatusBar": "#8F001A",
     "metrics": {
       "fgBg": 15.83,
-      "fgLc": 96.5,
+      "fgDeltaL": 0.751,
       "commentBg": 6.09,
       "sidebarFgBg": 13.96,
       "minSyntaxCr": 5.39,
@@ -2072,7 +2072,7 @@
     "accentStatusBar": "#760616",
     "metrics": {
       "fgBg": 14.24,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.719,
       "commentBg": 6.2,
       "sidebarFgBg": 13.49,
       "minSyntaxCr": 5.61,
@@ -2154,7 +2154,7 @@
     "accentStatusBar": "#4F2683",
     "metrics": {
       "fgBg": 16,
-      "fgLc": 97.2,
+      "fgDeltaL": 0.755,
       "commentBg": 6.18,
       "sidebarFgBg": 14.1,
       "minSyntaxCr": 5.36,
@@ -2236,7 +2236,7 @@
     "accentStatusBar": "#49237A",
     "metrics": {
       "fgBg": 14.26,
-      "fgLc": 89.7,
+      "fgDeltaL": 0.717,
       "commentBg": 6.25,
       "sidebarFgBg": 13.46,
       "minSyntaxCr": 5.6,
@@ -2318,7 +2318,7 @@
     "accentStatusBar": "#7A003C",
     "metrics": {
       "fgBg": 15.84,
-      "fgLc": 96.7,
+      "fgDeltaL": 0.751,
       "commentBg": 6.16,
       "sidebarFgBg": 13.98,
       "minSyntaxCr": 5.97,
@@ -2400,7 +2400,7 @@
     "accentStatusBar": "#720639",
     "metrics": {
       "fgBg": 14.32,
-      "fgLc": 89.4,
+      "fgDeltaL": 0.721,
       "commentBg": 6.29,
       "sidebarFgBg": 13.52,
       "minSyntaxCr": 5.66,
@@ -2482,7 +2482,7 @@
     "accentStatusBar": "#275D38",
     "metrics": {
       "fgBg": 15.84,
-      "fgLc": 97.1,
+      "fgDeltaL": 0.751,
       "commentBg": 6.12,
       "sidebarFgBg": 14.01,
       "minSyntaxCr": 4.93,
@@ -2564,7 +2564,7 @@
     "accentStatusBar": "#104926",
     "metrics": {
       "fgBg": 14.11,
-      "fgLc": 89.8,
+      "fgDeltaL": 0.715,
       "commentBg": 6.25,
       "sidebarFgBg": 13.22,
       "minSyntaxCr": 5.2,
@@ -2646,7 +2646,7 @@
     "accentStatusBar": "#002145",
     "metrics": {
       "fgBg": 16.11,
-      "fgLc": 97.9,
+      "fgDeltaL": 0.757,
       "commentBg": 6.2,
       "sidebarFgBg": 14.18,
       "minSyntaxCr": 4.98,
@@ -2728,7 +2728,7 @@
     "accentStatusBar": "#002145",
     "metrics": {
       "fgBg": 14.35,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.722,
       "commentBg": 6.31,
       "sidebarFgBg": 13.54,
       "minSyntaxCr": 5.41,
@@ -2810,7 +2810,7 @@
     "accentStatusBar": "#1E1E22",
     "metrics": {
       "fgBg": 16,
-      "fgLc": 97.5,
+      "fgDeltaL": 0.755,
       "commentBg": 6.12,
       "sidebarFgBg": 14.09,
       "minSyntaxCr": 5.48,
@@ -2892,7 +2892,7 @@
     "accentStatusBar": "#212125",
     "metrics": {
       "fgBg": 14.39,
-      "fgLc": 89.7,
+      "fgDeltaL": 0.724,
       "commentBg": 6.35,
       "sidebarFgBg": 13.68,
       "minSyntaxCr": 5.68,
@@ -2974,7 +2974,7 @@
     "accentStatusBar": "#005493",
     "metrics": {
       "fgBg": 15.98,
-      "fgLc": 97.6,
+      "fgDeltaL": 0.754,
       "commentBg": 6.11,
       "sidebarFgBg": 14.15,
       "minSyntaxCr": 5.2,
@@ -3056,7 +3056,7 @@
     "accentStatusBar": "#003E70",
     "metrics": {
       "fgBg": 14.33,
-      "fgLc": 90,
+      "fgDeltaL": 0.721,
       "commentBg": 6.31,
       "sidebarFgBg": 13.53,
       "minSyntaxCr": 5.67,
@@ -3138,7 +3138,7 @@
     "accentStatusBar": "#A6192E",
     "metrics": {
       "fgBg": 15.87,
-      "fgLc": 96.9,
+      "fgDeltaL": 0.752,
       "commentBg": 6.05,
       "sidebarFgBg": 13.97,
       "minSyntaxCr": 5.45,
@@ -3220,7 +3220,7 @@
     "accentStatusBar": "#75061B",
     "metrics": {
       "fgBg": 14.3,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.722,
       "commentBg": 6.28,
       "sidebarFgBg": 13.51,
       "minSyntaxCr": 5.64,
@@ -3302,7 +3302,7 @@
     "accentStatusBar": "#D6001C",
     "metrics": {
       "fgBg": 15.99,
-      "fgLc": 97.3,
+      "fgDeltaL": 0.755,
       "commentBg": 6.18,
       "sidebarFgBg": 14.1,
       "minSyntaxCr": 5.44,
@@ -3384,7 +3384,7 @@
     "accentStatusBar": "#76080E",
     "metrics": {
       "fgBg": 14.2,
-      "fgLc": 89.1,
+      "fgDeltaL": 0.718,
       "commentBg": 6.25,
       "sidebarFgBg": 13.45,
       "minSyntaxCr": 5.21,
@@ -3466,7 +3466,7 @@
     "accentStatusBar": "#912338",
     "metrics": {
       "fgBg": 15.85,
-      "fgLc": 96.8,
+      "fgDeltaL": 0.752,
       "commentBg": 6.15,
       "sidebarFgBg": 13.96,
       "minSyntaxCr": 5.67,
@@ -3548,7 +3548,7 @@
     "accentStatusBar": "#750524",
     "metrics": {
       "fgBg": 14.27,
-      "fgLc": 89.3,
+      "fgDeltaL": 0.72,
       "commentBg": 6.23,
       "sidebarFgBg": 13.47,
       "minSyntaxCr": 4.89,
@@ -3630,7 +3630,7 @@
     "accentStatusBar": "#BA0C2F",
     "metrics": {
       "fgBg": 15.87,
-      "fgLc": 96.8,
+      "fgDeltaL": 0.752,
       "commentBg": 6.14,
       "sidebarFgBg": 13.99,
       "minSyntaxCr": 5.42,
@@ -3712,7 +3712,7 @@
     "accentStatusBar": "#75061B",
     "metrics": {
       "fgBg": 14.39,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.725,
       "commentBg": 6.32,
       "sidebarFgBg": 13.54,
       "minSyntaxCr": 5.67,
@@ -3794,7 +3794,7 @@
     "accentStatusBar": "#13294B",
     "metrics": {
       "fgBg": 15.98,
-      "fgLc": 97.7,
+      "fgDeltaL": 0.754,
       "commentBg": 6.15,
       "sidebarFgBg": 14.15,
       "minSyntaxCr": 5.98,
@@ -3876,7 +3876,7 @@
     "accentStatusBar": "#13294B",
     "metrics": {
       "fgBg": 14.33,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.721,
       "commentBg": 6.31,
       "sidebarFgBg": 13.52,
       "minSyntaxCr": 4.78,
@@ -3958,7 +3958,7 @@
     "accentStatusBar": "#00274C",
     "metrics": {
       "fgBg": 15.85,
-      "fgLc": 96.9,
+      "fgDeltaL": 0.752,
       "commentBg": 6.11,
       "sidebarFgBg": 14.06,
       "minSyntaxCr": 5.95,
@@ -4040,7 +4040,7 @@
     "accentStatusBar": "#00274C",
     "metrics": {
       "fgBg": 14.34,
-      "fgLc": 89.7,
+      "fgDeltaL": 0.722,
       "commentBg": 6.32,
       "sidebarFgBg": 13.54,
       "minSyntaxCr": 5.25,
@@ -4122,7 +4122,7 @@
     "accentStatusBar": "#232D4B",
     "metrics": {
       "fgBg": 15.87,
-      "fgLc": 96.9,
+      "fgDeltaL": 0.752,
       "commentBg": 6.17,
       "sidebarFgBg": 14,
       "minSyntaxCr": 5.95,
@@ -4204,7 +4204,7 @@
     "accentStatusBar": "#232D4B",
     "metrics": {
       "fgBg": 14.42,
-      "fgLc": 89.8,
+      "fgDeltaL": 0.724,
       "commentBg": 6.36,
       "sidebarFgBg": 13.59,
       "minSyntaxCr": 5.68,
@@ -4286,7 +4286,7 @@
     "accentStatusBar": "#9B0000",
     "metrics": {
       "fgBg": 15.88,
-      "fgLc": 97,
+      "fgDeltaL": 0.753,
       "commentBg": 6.06,
       "sidebarFgBg": 14.09,
       "minSyntaxCr": 5.05,
@@ -4368,7 +4368,7 @@
     "accentStatusBar": "#760A05",
     "metrics": {
       "fgBg": 14.39,
-      "fgLc": 89.4,
+      "fgDeltaL": 0.725,
       "commentBg": 6.31,
       "sidebarFgBg": 13.55,
       "minSyntaxCr": 5.67,
@@ -4450,7 +4450,7 @@
     "accentStatusBar": "#0021A5",
     "metrics": {
       "fgBg": 15.99,
-      "fgLc": 97.5,
+      "fgDeltaL": 0.755,
       "commentBg": 6.15,
       "sidebarFgBg": 14.07,
       "minSyntaxCr": 5.46,
@@ -4532,7 +4532,7 @@
     "accentStatusBar": "#133383",
     "metrics": {
       "fgBg": 14.32,
-      "fgLc": 89.6,
+      "fgDeltaL": 0.721,
       "commentBg": 6.3,
       "sidebarFgBg": 13.5,
       "minSyntaxCr": 4.81,
@@ -4614,7 +4614,7 @@
     "accentStatusBar": "#32006E",
     "metrics": {
       "fgBg": 15.86,
-      "fgLc": 97,
+      "fgDeltaL": 0.752,
       "commentBg": 6.11,
       "sidebarFgBg": 13.98,
       "minSyntaxCr": 5.41,
@@ -4696,7 +4696,7 @@
     "accentStatusBar": "#300D66",
     "metrics": {
       "fgBg": 14.3,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.719,
       "commentBg": 6.27,
       "sidebarFgBg": 13.42,
       "minSyntaxCr": 5.66,
@@ -4778,7 +4778,7 @@
     "accentStatusBar": "#002676",
     "metrics": {
       "fgBg": 15.85,
-      "fgLc": 97.1,
+      "fgDeltaL": 0.751,
       "commentBg": 6.15,
       "sidebarFgBg": 14.06,
       "minSyntaxCr": 4.8,
@@ -4860,7 +4860,7 @@
     "accentStatusBar": "#012775",
     "metrics": {
       "fgBg": 14.49,
-      "fgLc": 90,
+      "fgDeltaL": 0.725,
       "commentBg": 6.33,
       "sidebarFgBg": 13.67,
       "minSyntaxCr": 5.68,
@@ -4942,7 +4942,7 @@
     "accentStatusBar": "#500000",
     "metrics": {
       "fgBg": 15.73,
-      "fgLc": 96.5,
+      "fgDeltaL": 0.749,
       "commentBg": 6.06,
       "sidebarFgBg": 13.86,
       "minSyntaxCr": 4.9,
@@ -5024,7 +5024,7 @@
     "accentStatusBar": "#500000",
     "metrics": {
       "fgBg": 14.25,
-      "fgLc": 89.2,
+      "fgDeltaL": 0.719,
       "commentBg": 6.27,
       "sidebarFgBg": 13.5,
       "minSyntaxCr": 5.64,
@@ -5106,7 +5106,7 @@
     "accentStatusBar": "#BF5700",
     "metrics": {
       "fgBg": 15.97,
-      "fgLc": 97.3,
+      "fgDeltaL": 0.754,
       "commentBg": 6.17,
       "sidebarFgBg": 14.11,
       "minSyntaxCr": 5.35,
@@ -5188,7 +5188,7 @@
     "accentStatusBar": "#642A00",
     "metrics": {
       "fgBg": 14.13,
-      "fgLc": 89.8,
+      "fgDeltaL": 0.714,
       "commentBg": 6.22,
       "sidebarFgBg": 13.3,
       "minSyntaxCr": 5.53,
@@ -5270,7 +5270,7 @@
     "accentStatusBar": "#051E39",
     "metrics": {
       "fgBg": 16.14,
-      "fgLc": 98,
+      "fgDeltaL": 0.758,
       "commentBg": 6.19,
       "sidebarFgBg": 14.23,
       "minSyntaxCr": 5.5,
@@ -5352,7 +5352,7 @@
     "accentStatusBar": "#09223E",
     "metrics": {
       "fgBg": 14.48,
-      "fgLc": 90,
+      "fgDeltaL": 0.726,
       "commentBg": 6.37,
       "sidebarFgBg": 13.67,
       "minSyntaxCr": 5.31,
@@ -5434,7 +5434,7 @@
     "accentStatusBar": "#2774AE",
     "metrics": {
       "fgBg": 16.1,
-      "fgLc": 97.8,
+      "fgDeltaL": 0.757,
       "commentBg": 6.14,
       "sidebarFgBg": 14.19,
       "minSyntaxCr": 5.5,
@@ -5516,7 +5516,7 @@
     "accentStatusBar": "#00406A",
     "metrics": {
       "fgBg": 14.33,
-      "fgLc": 90,
+      "fgDeltaL": 0.721,
       "commentBg": 6.3,
       "sidebarFgBg": 13.43,
       "minSyntaxCr": 4.79,
@@ -5598,7 +5598,7 @@
     "accentStatusBar": "#57068C",
     "metrics": {
       "fgBg": 16,
-      "fgLc": 97.3,
+      "fgDeltaL": 0.755,
       "commentBg": 6.17,
       "sidebarFgBg": 14.11,
       "minSyntaxCr": 5.36,
@@ -5680,7 +5680,7 @@
     "accentStatusBar": "#4E2177",
     "metrics": {
       "fgBg": 14.34,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.72,
       "commentBg": 6.28,
       "sidebarFgBg": 13.6,
       "minSyntaxCr": 5.16,
@@ -5762,7 +5762,7 @@
     "accentStatusBar": "#012169",
     "metrics": {
       "fgBg": 15.96,
-      "fgLc": 97.5,
+      "fgDeltaL": 0.754,
       "commentBg": 6.13,
       "sidebarFgBg": 14.08,
       "minSyntaxCr": 6.01,
@@ -5844,7 +5844,7 @@
     "accentStatusBar": "#012169",
     "metrics": {
       "fgBg": 14.4,
-      "fgLc": 89.7,
+      "fgDeltaL": 0.723,
       "commentBg": 6.34,
       "sidebarFgBg": 13.6,
       "minSyntaxCr": 5.67,
@@ -5926,7 +5926,7 @@
     "accentStatusBar": "#4E2A84",
     "metrics": {
       "fgBg": 15.99,
-      "fgLc": 97.6,
+      "fgDeltaL": 0.754,
       "commentBg": 6.17,
       "sidebarFgBg": 14.1,
       "minSyntaxCr": 5.46,
@@ -6008,7 +6008,7 @@
     "accentStatusBar": "#48247B",
     "metrics": {
       "fgBg": 14.34,
-      "fgLc": 89.6,
+      "fgDeltaL": 0.72,
       "commentBg": 6.29,
       "sidebarFgBg": 13.55,
       "minSyntaxCr": 4.84,
@@ -6090,7 +6090,7 @@
     "accentStatusBar": "#750014",
     "metrics": {
       "fgBg": 15.86,
-      "fgLc": 97,
+      "fgDeltaL": 0.752,
       "commentBg": 6.11,
       "sidebarFgBg": 13.94,
       "minSyntaxCr": 5.42,
@@ -6172,7 +6172,7 @@
     "accentStatusBar": "#740415",
     "metrics": {
       "fgBg": 14.51,
-      "fgLc": 90,
+      "fgDeltaL": 0.727,
       "commentBg": 6.39,
       "sidebarFgBg": 13.61,
       "minSyntaxCr": 5.72,
@@ -6254,7 +6254,7 @@
     "accentStatusBar": "#002D72",
     "metrics": {
       "fgBg": 15.98,
-      "fgLc": 97.5,
+      "fgDeltaL": 0.754,
       "commentBg": 6.16,
       "sidebarFgBg": 14.16,
       "minSyntaxCr": 5.48,
@@ -6336,7 +6336,7 @@
     "accentStatusBar": "#002D72",
     "metrics": {
       "fgBg": 14.44,
-      "fgLc": 90.1,
+      "fgDeltaL": 0.724,
       "commentBg": 6.29,
       "sidebarFgBg": 13.61,
       "minSyntaxCr": 5.7,
@@ -6418,7 +6418,7 @@
     "accentStatusBar": "#990000",
     "metrics": {
       "fgBg": 16,
-      "fgLc": 97.3,
+      "fgDeltaL": 0.755,
       "commentBg": 6.17,
       "sidebarFgBg": 14.11,
       "minSyntaxCr": 6.03,
@@ -6500,7 +6500,7 @@
     "accentStatusBar": "#760A05",
     "metrics": {
       "fgBg": 14.2,
-      "fgLc": 89.1,
+      "fgDeltaL": 0.718,
       "commentBg": 6.24,
       "sidebarFgBg": 13.45,
       "minSyntaxCr": 5.63,
@@ -6582,7 +6582,7 @@
     "accentStatusBar": "#8C1515",
     "metrics": {
       "fgBg": 15.86,
-      "fgLc": 96.8,
+      "fgDeltaL": 0.752,
       "commentBg": 6.13,
       "sidebarFgBg": 13.97,
       "minSyntaxCr": 5.94,
@@ -6664,7 +6664,7 @@
     "accentStatusBar": "#76080C",
     "metrics": {
       "fgBg": 14.07,
-      "fgLc": 89.2,
+      "fgDeltaL": 0.714,
       "commentBg": 6.22,
       "sidebarFgBg": 13.2,
       "minSyntaxCr": 4.97,
@@ -6746,7 +6746,7 @@
     "accentStatusBar": "#800000",
     "metrics": {
       "fgBg": 15.82,
-      "fgLc": 96.6,
+      "fgDeltaL": 0.751,
       "commentBg": 6.08,
       "sidebarFgBg": 13.95,
       "minSyntaxCr": 5.43,
@@ -6828,7 +6828,7 @@
     "accentStatusBar": "#760A05",
     "metrics": {
       "fgBg": 14.25,
-      "fgLc": 89.2,
+      "fgDeltaL": 0.72,
       "commentBg": 6.27,
       "sidebarFgBg": 13.5,
       "minSyntaxCr": 4.76,
@@ -6910,7 +6910,7 @@
     "accentStatusBar": "#003B4C",
     "metrics": {
       "fgBg": 15.98,
-      "fgLc": 97.4,
+      "fgDeltaL": 0.755,
       "commentBg": 6.11,
       "sidebarFgBg": 14.08,
       "minSyntaxCr": 6.03,
@@ -6992,7 +6992,7 @@
     "accentStatusBar": "#003B4C",
     "metrics": {
       "fgBg": 14.08,
-      "fgLc": 89.8,
+      "fgDeltaL": 0.713,
       "commentBg": 6.2,
       "sidebarFgBg": 13.16,
       "minSyntaxCr": 5.49,
@@ -7074,7 +7074,7 @@
     "accentStatusBar": "#C41230",
     "metrics": {
       "fgBg": 15.84,
-      "fgLc": 96.6,
+      "fgDeltaL": 0.752,
       "commentBg": 6.06,
       "sidebarFgBg": 13.96,
       "minSyntaxCr": 5.39,
@@ -7156,7 +7156,7 @@
     "accentStatusBar": "#760619",
     "metrics": {
       "fgBg": 14.33,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.721,
       "commentBg": 6.3,
       "sidebarFgBg": 13.51,
       "minSyntaxCr": 5,
@@ -7238,7 +7238,7 @@
     "accentStatusBar": "#041E42",
     "metrics": {
       "fgBg": 15.87,
-      "fgLc": 97.1,
+      "fgDeltaL": 0.752,
       "commentBg": 6.1,
       "sidebarFgBg": 13.95,
       "minSyntaxCr": 5.48,
@@ -7320,7 +7320,7 @@
     "accentStatusBar": "#062145",
     "metrics": {
       "fgBg": 14.43,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.724,
       "commentBg": 6.36,
       "sidebarFgBg": 13.63,
       "minSyntaxCr": 4.79,
@@ -7402,7 +7402,7 @@
     "accentStatusBar": "#500082",
     "metrics": {
       "fgBg": 16,
-      "fgLc": 97.3,
+      "fgDeltaL": 0.755,
       "commentBg": 6.17,
       "sidebarFgBg": 14.1,
       "minSyntaxCr": 5.91,
@@ -7484,7 +7484,7 @@
     "accentStatusBar": "#4B1C72",
     "metrics": {
       "fgBg": 14.33,
-      "fgLc": 89.4,
+      "fgDeltaL": 0.719,
       "commentBg": 6.28,
       "sidebarFgBg": 13.55,
       "minSyntaxCr": 5.66,
@@ -7566,7 +7566,7 @@
     "accentStatusBar": "#3F1F69",
     "metrics": {
       "fgBg": 15.86,
-      "fgLc": 96.9,
+      "fgDeltaL": 0.752,
       "commentBg": 6.13,
       "sidebarFgBg": 14.08,
       "minSyntaxCr": 5.42,
@@ -7648,7 +7648,7 @@
     "accentStatusBar": "#3F1F69",
     "metrics": {
       "fgBg": 14.26,
-      "fgLc": 89.7,
+      "fgDeltaL": 0.717,
       "commentBg": 6.25,
       "sidebarFgBg": 13.46,
       "minSyntaxCr": 5.61,
@@ -7730,7 +7730,7 @@
     "accentStatusBar": "#0C2340",
     "metrics": {
       "fgBg": 16.15,
-      "fgLc": 98.1,
+      "fgDeltaL": 0.758,
       "commentBg": 6.23,
       "sidebarFgBg": 14.25,
       "minSyntaxCr": 5.94,
@@ -7812,7 +7812,7 @@
     "accentStatusBar": "#0C2340",
     "metrics": {
       "fgBg": 14.35,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.722,
       "commentBg": 6.31,
       "sidebarFgBg": 13.52,
       "minSyntaxCr": 5.63,
@@ -7894,7 +7894,7 @@
     "accentStatusBar": "#192E56",
     "metrics": {
       "fgBg": 15.87,
-      "fgLc": 97.1,
+      "fgDeltaL": 0.752,
       "commentBg": 6.11,
       "sidebarFgBg": 14,
       "minSyntaxCr": 5.77,
@@ -7976,7 +7976,7 @@
     "accentStatusBar": "#192E56",
     "metrics": {
       "fgBg": 14.19,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.717,
       "commentBg": 6.25,
       "sidebarFgBg": 13.36,
       "minSyntaxCr": 4.77,
@@ -8058,7 +8058,7 @@
     "accentStatusBar": "#00205B",
     "metrics": {
       "fgBg": 15.84,
-      "fgLc": 96.8,
+      "fgDeltaL": 0.751,
       "commentBg": 6.15,
       "sidebarFgBg": 14.01,
       "minSyntaxCr": 5.47,
@@ -8140,7 +8140,7 @@
     "accentStatusBar": "#00205B",
     "metrics": {
       "fgBg": 14.41,
-      "fgLc": 89.8,
+      "fgDeltaL": 0.723,
       "commentBg": 6.35,
       "sidebarFgBg": 13.6,
       "minSyntaxCr": 4.83,
@@ -8222,7 +8222,7 @@
     "accentStatusBar": "#002147",
     "metrics": {
       "fgBg": 15.72,
-      "fgLc": 96.5,
+      "fgDeltaL": 0.749,
       "commentBg": 6.06,
       "sidebarFgBg": 13.86,
       "minSyntaxCr": 5.33,
@@ -8304,7 +8304,7 @@
     "accentStatusBar": "#002147",
     "metrics": {
       "fgBg": 14.45,
-      "fgLc": 89.9,
+      "fgDeltaL": 0.725,
       "commentBg": 6.36,
       "sidebarFgBg": 13.53,
       "minSyntaxCr": 5.17,
@@ -8386,7 +8386,7 @@
     "accentStatusBar": "#133844",
     "metrics": {
       "fgBg": 16.03,
-      "fgLc": 97.9,
+      "fgDeltaL": 0.755,
       "commentBg": 6.16,
       "sidebarFgBg": 14.17,
       "minSyntaxCr": 5.55,
@@ -8468,7 +8468,7 @@
     "accentStatusBar": "#133844",
     "metrics": {
       "fgBg": 13.77,
-      "fgLc": 89.5,
+      "fgDeltaL": 0.705,
       "commentBg": 6.1,
       "sidebarFgBg": 12.82,
       "minSyntaxCr": 4.93,
@@ -8550,7 +8550,7 @@
     "accentStatusBar": "#041E42",
     "metrics": {
       "fgBg": 15.73,
-      "fgLc": 96.6,
+      "fgDeltaL": 0.749,
       "commentBg": 6.06,
       "sidebarFgBg": 13.84,
       "minSyntaxCr": 5.19,
@@ -8632,7 +8632,7 @@
     "accentStatusBar": "#062145",
     "metrics": {
       "fgBg": 14.44,
-      "fgLc": 90,
+      "fgDeltaL": 0.724,
       "commentBg": 6.36,
       "sidebarFgBg": 13.62,
       "minSyntaxCr": 5.66,
@@ -8714,7 +8714,7 @@
     "accentStatusBar": "#000F46",
     "metrics": {
       "fgBg": 15.98,
-      "fgLc": 97.6,
+      "fgDeltaL": 0.754,
       "commentBg": 6.15,
       "sidebarFgBg": 14.07,
       "minSyntaxCr": 4.91,
@@ -8796,7 +8796,7 @@
     "accentStatusBar": "#051B53",
     "metrics": {
       "fgBg": 14.41,
-      "fgLc": 89.8,
+      "fgDeltaL": 0.723,
       "commentBg": 6.35,
       "sidebarFgBg": 13.68,
       "minSyntaxCr": 5.66,
@@ -8878,7 +8878,7 @@
     "accentStatusBar": "#B51F1F",
     "metrics": {
       "fgBg": 15.93,
-      "fgLc": 97.1,
+      "fgDeltaL": 0.753,
       "commentBg": 6.13,
       "sidebarFgBg": 14.03,
       "minSyntaxCr": 5.96,
@@ -8960,7 +8960,7 @@
     "accentStatusBar": "#76080C",
     "metrics": {
       "fgBg": 14.22,
-      "fgLc": 89.3,
+      "fgDeltaL": 0.719,
       "commentBg": 6.23,
       "sidebarFgBg": 13.37,
       "minSyntaxCr": 5.11,
@@ -9042,7 +9042,7 @@
     "accentStatusBar": "#215CAF",
     "metrics": {
       "fgBg": 15.62,
-      "fgLc": 96.1,
+      "fgDeltaL": 0.747,
       "commentBg": 6,
       "sidebarFgBg": 13.75,
       "minSyntaxCr": 5.37,
@@ -9124,7 +9124,7 @@
     "accentStatusBar": "#003981",
     "metrics": {
       "fgBg": 14.44,
-      "fgLc": 90.1,
+      "fgDeltaL": 0.724,
       "commentBg": 6.35,
       "sidebarFgBg": 13.6,
       "minSyntaxCr": 5.39,
@@ -9206,7 +9206,7 @@
     "accentStatusBar": "#07538F",
     "metrics": {
       "fgBg": 16.15,
-      "fgLc": 98.1,
+      "fgDeltaL": 0.758,
       "commentBg": 6.21,
       "sidebarFgBg": 14.31,
       "minSyntaxCr": 5.52,
@@ -9288,7 +9288,7 @@
     "accentStatusBar": "#003E70",
     "metrics": {
       "fgBg": 14.25,
-      "fgLc": 89.7,
+      "fgDeltaL": 0.719,
       "commentBg": 6.26,
       "sidebarFgBg": 13.43,
       "minSyntaxCr": 5.59,
@@ -9370,7 +9370,7 @@
     "accentStatusBar": "#00205B",
     "metrics": {
       "fgBg": 15.98,
-      "fgLc": 97.4,
+      "fgDeltaL": 0.754,
       "commentBg": 6.16,
       "sidebarFgBg": 14.1,
       "minSyntaxCr": 5.49,
@@ -9452,7 +9452,7 @@
     "accentStatusBar": "#00205B",
     "metrics": {
       "fgBg": 14.43,
-      "fgLc": 89.8,
+      "fgDeltaL": 0.724,
       "commentBg": 6.36,
       "sidebarFgBg": 13.6,
       "minSyntaxCr": 4.8,
@@ -9534,7 +9534,7 @@
     "accentStatusBar": "#003D7C",
     "metrics": {
       "fgBg": 16.09,
-      "fgLc": 97.7,
+      "fgDeltaL": 0.757,
       "commentBg": 6.22,
       "sidebarFgBg": 14.2,
       "minSyntaxCr": 5.4,
@@ -9616,7 +9616,7 @@
     "accentStatusBar": "#003B79",
     "metrics": {
       "fgBg": 14.42,
-      "fgLc": 90,
+      "fgDeltaL": 0.724,
       "commentBg": 6.36,
       "sidebarFgBg": 13.62,
       "minSyntaxCr": 5.65,
@@ -9698,7 +9698,7 @@
     "accentStatusBar": "#003E74",
     "metrics": {
       "fgBg": 15.97,
-      "fgLc": 97.5,
+      "fgDeltaL": 0.754,
       "commentBg": 6.16,
       "sidebarFgBg": 14.05,
       "minSyntaxCr": 5.33,
@@ -9780,7 +9780,7 @@
     "accentStatusBar": "#003D73",
     "metrics": {
       "fgBg": 14.44,
-      "fgLc": 90,
+      "fgDeltaL": 0.724,
       "commentBg": 6.36,
       "sidebarFgBg": 13.63,
       "minSyntaxCr": 5.7,

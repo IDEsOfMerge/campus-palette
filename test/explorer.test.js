@@ -50,18 +50,28 @@ describe('explorer: built site/index.html & assets/explorer/explorer.html bundle
     const inlineScript = extractInlineScript(html);
     assert.doesNotThrow(() => new vm.Script(inlineScript, { filename: 'site/index.html' }));
 
-    // Zero-CDN strict CSP & web deployment metadata
+    // Zero-CDN strict CSP & web deployment metadata (non-fetching rel=canonical permitted)
     assert.ok(html.includes('data-target="web"'));
     assert.ok(html.includes('<meta http-equiv="Content-Security-Policy"'));
     assert.ok(html.includes("default-src 'none'"));
-    assert.equal(/<(?:script|link|img)\b[^>]+(?:src|href)=["']https?:\/\//i.test(html), false);
+    assert.equal(/<(?:script|img)\b[^>]+(?:src|href)=["']https?:\/\//i.test(html), false);
+    assert.equal(/<link\b(?![^>]*\brel=["']canonical["'])[^>]+href=["']https?:\/\//i.test(html), false);
     assert.equal(html.includes('{{CSP_META}}'), false);
     assert.equal(html.includes('{{CSP_NONCE}}'), false);
+    assert.ok(html.includes('<link rel="canonical" href="https://idesofmerge.github.io/campus-palette/" />'));
+    assert.ok(html.includes('https://github.com/IDEsOfMerge/campus-palette/releases/latest'));
+    assert.equal(/vscode:extension\//i.test(html), false);
+    assert.equal(/github\.com\/idesofmerge\//g.test(html), false);
+    assert.ok(html.includes('OKLab |ΔL|'));
+    assert.ok(html.includes('id="kpi-deltal"'));
+    assert.ok(inlineScript.includes('function oklabDeltaL'));
 
     // Social preview & OpenGraph card
     assert.ok(html.includes('property="og:title"'));
     assert.ok(html.includes('property="og:image"'));
     assert.ok(html.includes('name="twitter:card"'));
+    assert.ok(html.includes('name="twitter:title"'));
+    assert.ok(html.includes('name="twitter:description"'));
     assert.ok(html.includes('og-preview.png'));
 
     const ogPath = path.join(ROOT_DIR, 'site', 'og-preview.png');
@@ -129,8 +139,12 @@ describe('explorer: built site/index.html & assets/explorer/explorer.html bundle
     assert.equal((html.match(/\{\{CSP_NONCE\}\}/g) || []).length, 1);
     assert.equal((html.match(/data-initial-theme=""/g) || []).length, 1);
     assert.ok(html.includes('<script nonce="{{CSP_NONCE}}">'));
+    assert.equal(html.includes('rel="canonical"'), false);
     assert.equal(html.includes('property="og:'), false);
     assert.equal(html.includes('name="twitter:'), false);
+    assert.ok(html.includes('OKLab |ΔL|'));
+    assert.ok(html.includes('id="kpi-deltal"'));
+    assert.ok(inlineScript.includes('function oklabDeltaL'));
 
     // All 120 themes, brandUrl links & all 6 collegiate groupings embedded
     for (const entry of themeMetadata) {

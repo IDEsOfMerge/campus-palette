@@ -8,7 +8,7 @@
 //      with chroma-preserving sRGB gamut mapping (CSS Color Level 4 method)
 //   3. CIE 1976 L*a*b* (D65) + CIE76 (dE*ab) + Sharma/Wu/Dalal (2005) CIEDE2000 (dE00)
 //   4. W3C WCAG 2.1 relative luminance & contrast ratio
-//   5. APCA-W3 (0.0.98G-4g) polarity-aware perceptual lightness contrast (Lc)
+//   5. Polarity-aware OKLab perceptual lightness difference (oklabDeltaL, |ΔL|)
 //   6. Machado, Oliveira & Fernandes (2009) physiological dichromacy matrices
 //      for protanopia, deuteranopia, and tritanopia
 
@@ -253,7 +253,7 @@ function deltaE00Hex(hexA, hexB) {
   return ciede2000(hexToLab(hexA), hexToLab(hexB));
 }
 
-// ---------- 4. WCAG 2.1 & 5. APCA-W3 Perceptual Contrast ----------
+// ---------- 4. WCAG 2.1 & 5. OKLab Perceptual Lightness Difference ----------
 
 function relLuminance(hex) {
   const [R, G, B] = hexToLinearRgb(hex);
@@ -267,33 +267,10 @@ function contrastRatio(hexA, hexB) {
   return (light + 0.05) / (dark + 0.05);
 }
 
-// APCA-W3 (0.0.98G-4g) perceptual lightness contrast Lc.
-// Positive Lc = dark text on light background; negative Lc = light text on dark background.
-function apcaContrast(fgHex, bgHex) {
-  const { r: fr, g: fg, b: fb } = hexToRgb(fgHex);
-  const { r: br, g: bg, b: bb } = hexToRgb(bgHex);
-
-  const toY = (r, g, b) =>
-    0.2126729 * Math.pow(r / 255, 2.4) +
-    0.7151522 * Math.pow(g / 255, 2.4) +
-    0.0721750 * Math.pow(b / 255, 2.4);
-
-  let Ytxt = toY(fr, fg, fb);
-  let Ybg = toY(br, bg, bb);
-
-  if (Ytxt < 0.022) Ytxt += Math.pow(0.022 - Ytxt, 1.414);
-  if (Ybg < 0.022) Ybg += Math.pow(0.022 - Ybg, 1.414);
-
-  if (Math.abs(Ybg - Ytxt) < 0.0005) return 0;
-
-  let SAPC;
-  if (Ybg > Ytxt) {
-    SAPC = (Math.pow(Ybg, 0.56) - Math.pow(Ytxt, 0.57)) * 1.14;
-    return SAPC < 0.1 ? 0 : (SAPC - 0.027) * 100;
-  } else {
-    SAPC = (Math.pow(Ybg, 0.65) - Math.pow(Ytxt, 0.62)) * 1.14;
-    return SAPC > -0.1 ? 0 : (SAPC + 0.027) * 100;
-  }
+// Polarity-aware OKLab perceptual lightness difference ΔL (Ottosson 2020).
+// Positive ΔL = dark text on light background; negative ΔL = light text on dark background.
+function oklabDeltaL(fgHex, bgHex) {
+  return hexToOklch(bgHex).L - hexToOklch(fgHex).L;
 }
 
 function readableTextOn(bgHex, lightCandidate = '#FAF8F5', darkCandidate = '#141418') {
@@ -382,7 +359,7 @@ function auditPalette(palette) {
 
   // 1. Primary body & comment perceptual hierarchy
   const fgBg = contrastRatio(t.fg, t.bg);
-  const fgLc = Math.abs(apcaContrast(t.fg, t.bg));
+  const fgDeltaL = Math.abs(oklabDeltaL(t.fg, t.bg));
   const commentBg = contrastRatio(t.fgComment, t.bg);
   const sidebarFgBg = contrastRatio(t.fg, t.bgSidebar);
   const secondaryActivity = contrastRatio(t.fgSecondary, t.bgActivity);
@@ -391,8 +368,8 @@ function auditPalette(palette) {
   if (fgBg < minFgContrast) {
     errors.push(`${slug}: primary fg/bg contrast ${fgBg.toFixed(2)}:1 < ${minFgContrast}:1`);
   }
-  if (fgLc < (isMono ? 55 : 70)) {
-    errors.push(`${slug}: primary fg/bg APCA |Lc| ${fgLc.toFixed(1)} < ${isMono ? 55 : 70}`);
+  if (fgDeltaL < (isMono ? 0.45 : 0.62)) {
+    errors.push(`${slug}: primary fg/bg OKLab |ΔL| ${fgDeltaL.toFixed(3)} < ${isMono ? 0.45 : 0.62}`);
   }
   if (commentBg < 4.5) {
     errors.push(`${slug}: fgComment/bg contrast ${commentBg.toFixed(2)}:1 < 4.5:1 WCAG AA`);
@@ -514,7 +491,7 @@ function auditPalette(palette) {
     warnings,
     metrics: {
       fgBg: +fgBg.toFixed(2),
-      fgLc: +fgLc.toFixed(1),
+      fgDeltaL: +fgDeltaL.toFixed(3),
       commentBg: +commentBg.toFixed(2),
       sidebarFgBg: +sidebarFgBg.toFixed(2),
       minSyntaxCr: +minSyntaxCr.toFixed(2),
@@ -543,7 +520,7 @@ module.exports = {
   deltaE00Hex,
   relLuminance,
   contrastRatio,
-  apcaContrast,
+  oklabDeltaL,
   readableTextOn,
   simulateCvd,
   auditPalette,

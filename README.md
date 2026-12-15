@@ -2,9 +2,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner/banner-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner/banner-light.png">
-  <img alt="Campus Palette — Collegiate Colorimetry (1096–1974) · 60 Iconic Universities · 120 Light &amp; Dark Themes · VS Code / Positron · OKLCH Colorimetry · 100% WCAG AA · APCA-W3 · CIEDE2000 · CVD Safe" src="assets/banner/banner-dark.png" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/campus-palette/main/assets/banner/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/campus-palette/main/assets/banner/banner-light.png">
+  <img alt="Campus Palette — Collegiate Colorimetry (1096–1974) · 60 Iconic Universities · 120 Light &amp; Dark Themes · VS Code / Positron · OKLCH Colorimetry · 100% WCAG AA · OKLab |ΔL| · CIEDE2000 · CVD Safe" src="assets/banner/banner-dark.png" width="900">
 </picture>
 
 # Campus Palette
@@ -17,7 +17,7 @@
 ![heritage](https://img.shields.io/badge/collegiate_heritage-1096%E2%80%931974-1D4F91?style=flat-square)
 [![explorer](https://img.shields.io/badge/live_explorer-interactive_workbench-005493?style=flat-square)](https://idesofmerge.github.io/campus-palette/)
 [![build](https://github.com/IDEsOfMerge/campus-palette/actions/workflows/build.yml/badge.svg)](https://github.com/IDEsOfMerge/campus-palette/actions/workflows/build.yml)
-![version](https://img.shields.io/badge/version-1.1.1-192E56?style=flat-square)
+![version](https://img.shields.io/badge/version-1.1.2-192E56?style=flat-square)
 ![themes](https://img.shields.io/badge/themes-120-4F2683?style=flat-square)
 ![universities](https://img.shields.io/badge/universities-60-00693E?style=flat-square)
 ![contrast](https://img.shields.io/badge/WCAG_AA-100%25_(2400%2F2400)-2A5F25?style=flat-square)
@@ -43,13 +43,13 @@ Every Light/Dark pair in **Campus Palette** is individually synthesized from its
 - **St. Edward's University** draws straight from Austin's Hilltop visual identity: official Limestone (`#F7F3ED`), Sorin Navy (`#192E56`), Main Building Red Doors (`#EA4433`), Bluebonnet sky (`#8BCAEF`), and Gold Medallion (`#EDB920`).
 - **Harvard, MIT, Stanford, Johns Hopkins, Carnegie Mellon, Waterloo, Dalhousie, Concordia, Oxford, Edinburgh, EPFL, ETH Zurich, Melbourne, Kyoto, NUS, and Imperial** join 40 additional campuses across six collegiate groupings and seven countries — from Dartmouth's official Rich Forest Green and Waterloo's six-faculty Level-4 spectrum to UT Austin's Burnt Orange & Teal system, CMU's Tartan palette, Edinburgh's Scottish Digital Design colours, EPFL's Swiss Lemán red & turquoise, Kyoto University's traditional *Nōsei* (`#00205B`), and NUS's Kent Ridge Blue & Orange.
 
-Every palette is engineered and verified in **OKLCH** perceptual color space against **WCAG 2.1**, **APCA-W3**, **CIEDE2000** (`ΔE₀₀`), and **Machado et al. (2009)** physiological dichromacy simulation. Design inspiration comes strictly from **published brand color palettes and campus material atmosphere** — no university logos, crests, seals, mascots, wordmarks, or copyrighted graphics appear anywhere in this repository.
+Every palette is engineered and verified in **OKLCH** perceptual color space against **WCAG 2.1**, **OKLab `|ΔL|`**, **CIEDE2000** (`ΔE₀₀`), and **Machado et al. (2009)** physiological dichromacy simulation. Design inspiration comes strictly from **published brand color palettes and campus material atmosphere** — no university logos, crests, seals, mascots, wordmarks, or copyrighted graphics appear anywhere in this repository.
 
 ## The 60 universities, across 6 collegiate groupings
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/founding-timeline-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/founding-timeline-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/campus-palette/main/assets/diagrams/founding-timeline-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/campus-palette/main/assets/diagrams/founding-timeline-light.png">
   <img alt="Campus Palette — 60 Universities by Founding Year (1096–1974) across 6 collegiate groupings: Ivy League (8), Canadian Universities (14), US Public Flagships (12), US Private Research &amp; STEM (10), Liberal Arts &amp; Independent (6), and Global Universities (10)" src="assets/diagrams/founding-timeline-dark.png" width="900">
 </picture>
 
@@ -226,25 +226,31 @@ Each university name links directly to its published institutional brand guideli
 
 </details>
 
-## Installing from the Marketplace or Open VSX
+## Installing
 
-Search for **Campus Palette** in the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`) in VS Code, Positron, or any VS Code-compatible editor, or install from the command line:
+### Direct download from GitHub Releases (Recommended)
+
+Download `campus-palette-1.1.2.vsix` from the [latest GitHub Release](https://github.com/IDEsOfMerge/campus-palette/releases/latest) and install via the CLI or **Extensions → `...` → Install from VSIX...**:
 
 ```sh
-code --install-extension idesofmerge.campus-palette
+code --install-extension campus-palette-1.1.2.vsix
 # or in Positron:
-positron --install-extension idesofmerge.campus-palette
+positron --install-extension campus-palette-1.1.2.vsix
 ```
 
-## Packaging & installing locally
+### VS Code Marketplace & Open VSX *(Coming Soon)*
 
-Download `campus-palette-1.1.1.vsix` from the [GitHub Releases](https://github.com/IDEsOfMerge/campus-palette/releases) page, or build it locally from this repository root:
+Marketplace and Open VSX listings are coming soon. Once published, you will also be able to search for **Campus Palette** in the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`) or run `code --install-extension idesofmerge.campus-palette` / `positron --install-extension idesofmerge.campus-palette`.
+
+### Building & installing from source
+
+Build the `.vsix` package locally from this repository root:
 
 ```sh
 npm run package
-code --install-extension campus-palette-1.1.1.vsix
+code --install-extension campus-palette-1.1.2.vsix
 # or in Positron:
-positron --install-extension campus-palette-1.1.1.vsix
+positron --install-extension campus-palette-1.1.2.vsix
 ```
 
 Or launch an Extension Development Host without packaging:
@@ -262,7 +268,7 @@ code --extensionDevelopmentPath="<full path to this folder>"
 - **Preferences: Color Theme** (`Ctrl+K Ctrl+T` / `Cmd+K Cmd+T`): standard alphabetical VS Code / Positron picker across all 120 themes.
 - **Campus Palette: Random University Theme** & **Random Theme (Keep Light / Dark Mode)**: jump to a random campus across the catalog, or stay locked to your current Light or Dark polarity.
 - **Campus Palette: Sync Light & Dark Pair with OS Appearance**: binds your active university's Light & Dark pair to `workbench.preferredLightColorTheme` and `workbench.preferredDarkColorTheme` and enables `window.autoDetectColorScheme` in one click.
-- **Status Bar Badge Setting** (`campusPalette.showStatusBarItem`): toggle the bottom-right university theme quick-picker badge on or off (`true` by default).
+- **Status Bar Badge Setting** (`campusPalette.showStatusBarItem`): control when the bottom-right university theme quick-picker badge is shown — `"always"` (default), `"whenActive"` (only when a Campus Palette theme is active), or `"never"`.
 - **Welcome: Open Walkthrough** → **Welcome to Campus Palette**: interactive first-run walkthrough covering campus selection, per-university Light/Dark toggling, institutional color craft, and launching the interactive Explorer.
 
 ## Smart Light ↔ Dark per-campus toggle
@@ -272,9 +278,9 @@ Run **Campus Palette: Toggle Light / Dark Theme** from the Command Palette or pr
 ## How the themes are built
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/build-pipeline-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/build-pipeline-light.png">
-  <img alt="Campus Palette Build, Colorimetry &amp; Multi-Gate Validation Pipeline: palettes/*.js (120 collegiate palettes) and shared scripts/color-science.js (OKLCH, WCAG, APCA, CIEDE2000, Machado CVD) feed scripts/generate-themes.js and scripts/generate-explorer.js to emit theme-metadata.json, package.json, themes/*.json, site/index.html, and assets/explorer/explorer.html; extension.js reads theme-metadata.json at runtime with zero npm dependencies, while scripts/validate.js and unit tests verify 2,400/2,400 WCAG AA + APCA, CIEDE2000 + 0 CVD warnings, zero-CDN Explorer CSP, and 18,240 Positron keys" src="assets/diagrams/build-pipeline-dark.png" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/campus-palette/main/assets/diagrams/build-pipeline-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/IDEsOfMerge/campus-palette/main/assets/diagrams/build-pipeline-light.png">
+  <img alt="Campus Palette Build, Colorimetry &amp; Multi-Gate Validation Pipeline: palettes/*.js (120 collegiate palettes) and shared scripts/color-science.js (OKLCH, WCAG, OKLab |ΔL|, CIEDE2000, Machado CVD) feed scripts/generate-themes.js and scripts/generate-explorer.js to emit theme-metadata.json, package.json, themes/*.json, site/index.html, and assets/explorer/explorer.html; extension.js reads theme-metadata.json at runtime with zero npm dependencies, while scripts/validate.js and unit tests verify 2,400/2,400 WCAG AA + OKLab |ΔL|, CIEDE2000 + 0 CVD warnings, zero-CDN Explorer CSP, and 18,240 Positron keys" src="assets/diagrams/build-pipeline-dark.png" width="900">
 </picture>
 
 Hand-authoring 447 workbench, Command Center, AI Chat/Inline Chat, Test Explorer, Terminal Sticky Scroll, TextMate, semantic-token, and Positron IDE keys across 120 themes doesn't scale by hand, so `scripts/generate-themes.js` expands each university's ~45-token brand palette (`palettes/*.js`) using OKLCH perceptual mixing, `scripts/generate-explorer.js` compiles both the static GitHub Pages (`site/index.html`) and VS Code Webview (`assets/explorer/explorer.html`) interactive explorers from those same modules, and `scripts/validate.js` + `test/*.test.js` enforce multi-gate colorimetric, zero-CDN CSP, and unit-test verification on every build (see [CONTRIBUTING.md](CONTRIBUTING.md) for details):
@@ -282,7 +288,7 @@ Hand-authoring 447 workbench, Command Center, AI Chat/Inline Chat, Test Explorer
 ```sh
 npm run build                            # regenerate themes/*.json, package.json, theme-metadata.json & Explorer bundles
 npm run validate                         # audit all 120 themes, brandUrl links, Explorer CSP & 18,240 Positron key usages
-npm test                                 # run 42 zero-dependency unit tests (node --test test/*.test.js)
+npm test                                 # run zero-dependency unit tests (node --test test/*.test.js)
 npm run swatches                         # regenerate 120 local PNG palette strips in assets/swatches/
 npm run package                          # package slim .vsix (README-only media excluded)
 python3 scripts/generate-icon.py         # regenerate 4x supersampled 3D-beveled Light/Dark academic crest icon
@@ -296,24 +302,24 @@ python3 scripts/generate-showcase-gif.py # regenerate animated VS Code / Positro
 Every single theme must clear strict automated perceptual gates before `generate-themes.js` or `validate.js` will succeed:
 
 - **100% WCAG 2.1 AA compliance (`2,400 / 2,400` foreground & syntax tokens)**: all 20 foreground/syntax tokens in all 120 themes clear **≥ 4.5:1** on `editor.background` (measured range across the catalog: **`4.76:1` to `16.15:1`**) and **≥ 3.8:1** on `editor.lineHighlightBackground`.
-- **APCA-W3 spatial contrast & WCAG AAA body text**: primary body text (`fg` on `bg`) achieves **`13.77:1` to `16.15:1` WCAG AAA** (**`|Lc| = 89.0` to `98.1`** APCA-W3) across all 120 themes, avoiding OLED halation in Dark mode while keeping Light limestone and paper surfaces calm and glare-free.
+- **OKLab `|ΔL|` perceptual lightness contrast & WCAG AAA body text**: primary body text (`fg` on `bg`) achieves **`13.77:1` to `16.15:1` WCAG AAA** (**`|ΔL| = 0.705` to `0.758`** OKLab) across all 120 themes, avoiding OLED halation in Dark mode while keeping Light limestone and paper surfaces calm and glare-free.
 - **Figure–ground hierarchy**: comments (`fgComment`) sit in a tightly controlled **`6.00:1` to `6.40:1`** perceptual band across all 120 themes — effortlessly readable while staying subordinate to active code.
 - **1,920 / 1,920 ANSI terminal tokens verified**: all 16 ANSI colors in every integrated terminal / Positron console clear contrast gates while preserving canonical terminal hue bands.
 
-| Representative Theme | Editor `fg` / `bg` (WCAG) | Editor `fg` / `bg` (`|Lc|` APCA) | Comment / `bg` | Tightest syntax role / `bg` |
+| Representative Theme | Editor `fg` / `bg` (WCAG) | Editor `fg` / `bg` (`|ΔL|` OKLab) | Comment / `bg` | Tightest syntax role / `bg` |
 |---|---|---|---|---|
-| **UBC Light** | `16.11:1` | `97.9` | `6.20:1` | `4.98:1` |
-| **Columbia Light** | `16.10:1` | `97.9` | `6.16:1` | `5.47:1` |
-| **UVic Light** | `15.98:1` | `97.6` | `6.11:1` | `5.20:1` |
-| **St. Edward's Light** | `15.87:1` | `97.1` | `6.11:1` | `5.77:1` |
-| **Harvard Light** | `15.84:1` | `96.8` | `6.15:1` | `6.02:1` |
-| **ETH Zurich Light** | `15.62:1` | `96.1` | `6.00:1` | `5.37:1` |
-| **UBC Dark** | `14.35:1` | `89.9` | `6.31:1` | `5.41:1` |
-| **UVic Dark** | `14.33:1` | `90.0` | `6.31:1` | `5.67:1` |
-| **Columbia Dark** | `14.23:1` | `89.7` | `6.25:1` | `5.60:1` |
-| **St. Edward's Dark** | `14.19:1` | `89.5` | `6.25:1` | `4.77:1` |
-| **Dartmouth Dark** | `13.93:1` | `89.9` | `6.12:1` | `5.48:1` |
-| **Cambridge Dark** | `13.77:1` | `89.5` | `6.10:1` | `4.93:1` |
+| **UBC Light** | `16.11:1` | `0.757` | `6.20:1` | `4.98:1` |
+| **Columbia Light** | `16.10:1` | `0.757` | `6.16:1` | `5.47:1` |
+| **UVic Light** | `15.98:1` | `0.754` | `6.11:1` | `5.20:1` |
+| **St. Edward's Light** | `15.87:1` | `0.752` | `6.11:1` | `5.77:1` |
+| **Harvard Light** | `15.84:1` | `0.751` | `6.15:1` | `6.02:1` |
+| **ETH Zurich Light** | `15.62:1` | `0.747` | `6.00:1` | `5.37:1` |
+| **UBC Dark** | `14.35:1` | `0.722` | `6.31:1` | `5.41:1` |
+| **UVic Dark** | `14.33:1` | `0.721` | `6.31:1` | `5.67:1` |
+| **Columbia Dark** | `14.23:1` | `0.719` | `6.25:1` | `5.60:1` |
+| **St. Edward's Dark** | `14.19:1` | `0.717` | `6.25:1` | `4.77:1` |
+| **Dartmouth Dark** | `13.93:1` | `0.709` | `6.12:1` | `5.48:1` |
+| **Cambridge Dark** | `13.77:1` | `0.705` | `6.10:1` | `4.93:1` |
 
 ## Color science
 
@@ -374,4 +380,4 @@ Rscript --vanilla analysis/timeline_metro.R
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

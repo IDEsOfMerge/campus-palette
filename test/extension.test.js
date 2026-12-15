@@ -44,7 +44,7 @@ function createVscodeMock(initialSettings = {}) {
   const settings = new Map(
     Object.entries({
       'workbench.colorTheme': 'Harvard Light',
-      'campusPalette.showStatusBarItem': true,
+      'campusPalette.showStatusBarItem': 'always',
       ...initialSettings,
     })
   );
@@ -475,29 +475,46 @@ describe('extension: activation & command registration', () => {
 });
 
 describe('extension: campusPalette.showStatusBarItem config', () => {
-  it('shows badge when true even on external themes and hides it when false', () => {
+  it('supports always, whenActive, never enum modes and preserves legacy boolean fallback', () => {
+    const pkg = require(path.join(REPO_ROOT, 'package.json'));
+    const prop = pkg.contributes.configuration.properties['campusPalette.showStatusBarItem'];
+    assert.equal(prop.type, 'string');
+    assert.equal(prop.default, 'always');
+    assert.deepEqual(prop.enum, ['always', 'whenActive', 'never']);
+
     const { mock } = setupExtension({
       'workbench.colorTheme': 'Default Dark+',
-      'campusPalette.showStatusBarItem': true,
+      'campusPalette.showStatusBarItem': 'always',
     });
     const badge = mock.statusBarItems[0];
     assert.equal(badge.visible, true);
     assert.equal(badge.text, '$(symbol-color) Campus Palette');
 
+    mock.setSetting('campusPalette.showStatusBarItem', 'whenActive');
+    assert.equal(badge.visible, false);
+
     mock.setSetting('workbench.colorTheme', 'Oxford Dark');
+    assert.equal(badge.visible, true);
     assert.equal(badge.text, '$(symbol-color) Oxford Dark');
+
+    mock.setSetting('campusPalette.showStatusBarItem', 'never');
+    assert.equal(badge.visible, false);
+
+    // Legacy boolean fallback preserved for users migrating from v1.1.1
+    mock.setSetting('campusPalette.showStatusBarItem', true);
+    assert.equal(badge.visible, true);
 
     mock.setSetting('campusPalette.showStatusBarItem', false);
     assert.equal(badge.visible, false);
 
-    mock.setSetting('campusPalette.showStatusBarItem', true);
+    mock.setSetting('campusPalette.showStatusBarItem', 'always');
     assert.equal(badge.visible, true);
   });
 
   it('responds to live config changes without emitting spurious activeThemeChanged messages and normalizes non-string labels', async () => {
     const { mock, invokeCommand } = setupExtension({
       'workbench.colorTheme': 'Harvard Light',
-      'campusPalette.showStatusBarItem': false,
+      'campusPalette.showStatusBarItem': 'never',
     });
 
     const badge = mock.statusBarItems[0];
@@ -506,9 +523,11 @@ describe('extension: campusPalette.showStatusBarItem config', () => {
     await invokeCommand('campusPalette.openExplorer');
     const panel = mock.webviewPanels[0];
 
-    mock.setSetting('campusPalette.showStatusBarItem', true);
+    mock.setSetting('campusPalette.showStatusBarItem', 'always');
     assert.equal(badge.visible, true);
-    mock.setSetting('campusPalette.showStatusBarItem', false);
+    mock.setSetting('campusPalette.showStatusBarItem', 'whenActive');
+    assert.equal(badge.visible, true);
+    mock.setSetting('campusPalette.showStatusBarItem', 'never');
     assert.equal(badge.visible, false);
     assert.equal(panel.webview.postedMessages.length, 0);
 

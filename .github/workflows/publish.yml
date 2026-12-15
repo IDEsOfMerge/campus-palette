@@ -32,10 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
 
@@ -57,7 +57,7 @@ jobs:
       - name: Package extension (.vsix)
         id: pkg
         run: |
-          npx --yes @vscode/vsce package
+          npx --yes @vscode/vsce@4.1.1 package
           VSIX="$(ls -1 *.vsix | head -n 1)"
           PUBLISHER="$(node -p "require('./package.json').publisher")"
           echo "vsix=${VSIX}" >> "$GITHUB_OUTPUT"
@@ -65,7 +65,7 @@ jobs:
           echo "Packaged ${VSIX} for publisher ${PUBLISHER}"
 
       - name: Upload packaged .vsix artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: published-vsix
           path: ${{ steps.pkg.outputs.vsix }}
@@ -80,7 +80,7 @@ jobs:
             echo "::error::OVSX_PAT secret is required to create the Open VSX namespace."
             exit 1
           fi
-          npx --yes ovsx create-namespace "$PUBLISHER"
+          npx --yes ovsx@1.5.0 create-namespace "$PUBLISHER"
 
       - name: Publish to Open VSX Registry
         if: ${{ inputs.target == 'both' || inputs.target == 'openvsx' }}
@@ -95,10 +95,10 @@ jobs:
           fi
           if [ -n "$OVSX_PAT" ]; then
             echo "Publishing ${VSIX} to Open VSX using OVSX_PAT..."
-            npx --yes ovsx publish "$VSIX" $EXTRA_ARGS
+            npx --yes ovsx@1.5.0 publish "$VSIX" $EXTRA_ARGS
           else
             echo "Publishing ${VSIX} to Open VSX using OIDC Trusted Publishing..."
-            npx --yes ovsx publish --trusted-publishing "$VSIX" $EXTRA_ARGS
+            npx --yes ovsx@1.5.0 publish --trusted-publishing "$VSIX" $EXTRA_ARGS
           fi
 
       - name: Publish to Visual Studio Marketplace
@@ -114,8 +114,8 @@ jobs:
           fi
           if [ -n "$VSCE_PAT" ]; then
             echo "Publishing ${VSIX} to Visual Studio Marketplace using VSCE_PAT..."
-            npx --yes @vscode/vsce publish --packagePath "$VSIX" $EXTRA_ARGS
+            npx --yes @vscode/vsce@4.1.1 publish --packagePath "$VSIX" $EXTRA_ARGS
           else
             echo "Publishing ${VSIX} to Visual Studio Marketplace using OIDC Trusted Publishing..."
-            npx --yes @vscode/vsce publish --oidc --packagePath "$VSIX" $EXTRA_ARGS
+            npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath "$VSIX" $EXTRA_ARGS
           fi

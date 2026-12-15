@@ -285,7 +285,7 @@ function activate(context) {
     const entry = findByLabel(currentLabel);
     const visibility = vscode.workspace
       .getConfiguration('campusPalette')
-      .get('showStatusBarItem', true);
+      .get('showStatusBarItem', 'always');
 
     statusBarItem.text = entry ? `$(symbol-color) ${entry.label}` : '$(symbol-color) Campus Palette';
     if (shouldShowStatusBar(visibility, Boolean(entry))) {

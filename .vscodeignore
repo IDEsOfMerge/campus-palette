@@ -6,7 +6,6 @@ scripts/**
 palettes/**
 analysis/**
 site/**
-docs/**
 .github/**
 test/**
 CONTRIBUTING.md
@@ -16,4 +15,3 @@ assets/diagrams/**
 assets/showcase/**
 assets/swatches/**
 assets/timeline/**
-.agents/**

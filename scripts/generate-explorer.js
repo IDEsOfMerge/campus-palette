@@ -416,6 +416,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
   const scriptOpen = isWeb ? '<script>' : '<script nonce="{{CSP_NONCE}}">';
   const seoTags = isWeb
     ? `
+  <link rel="canonical" href="https://idesofmerge.github.io/campus-palette/" />
   <meta name="description" content="Explore ${dataset.length} university-inspired Light &amp; Dark OKLCH themes across ${totalCampuses} iconic US, Canadian &amp; global campuses with live code preview, official brand guideline links, CIEDE2000 similarity map, CVD simulation, and 8 terminal/IDE exporters." />
   <meta property="og:title" content="Campus Palette — Interactive Workbench &amp; Colorimetry Explorer" />
   <meta property="og:description" content="Explore ${dataset.length} university-inspired Light &amp; Dark OKLCH themes across ${totalCampuses} iconic US, Canadian &amp; global campuses with live code preview, official brand guideline links, CIEDE2000 similarity map, CVD simulation, and 8 terminal/IDE exporters." />
@@ -1634,7 +1635,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
       animation: blinkCursor 1.1s infinite;
     }
 
-    /* Live WCAG / APCA / CVD Metrics Drawer KPI Strip */
+    /* Live WCAG / OKLab |ΔL| / CVD Metrics Drawer KPI Strip */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2183,16 +2184,16 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
       </div>
     </main>
 
-    <section class="kpi-strip" id="metrics-drawer" aria-label="Live WCAG, APCA, and CVD Metrics Summary">
+    <section class="kpi-strip" id="metrics-drawer" aria-label="Live WCAG, OKLab |ΔL|, and CVD Metrics Summary">
       <div class="kpi-card">
         <span class="kpi-label">Primary fg / bg WCAG 2.1</span>
         <span class="kpi-value" id="kpi-wcag"></span>
         <span class="kpi-sub" id="kpi-wcag-sub"></span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">APCA-W3 Perceptual |Lc|</span>
-        <span class="kpi-value" id="kpi-apca"></span>
-        <span class="kpi-sub" id="kpi-apca-sub"></span>
+        <span class="kpi-label">OKLab Lightness |ΔL|</span>
+        <span class="kpi-value" id="kpi-deltal"></span>
+        <span class="kpi-sub" id="kpi-deltal-sub"></span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">Syntax Contrast Floor</span>
@@ -2221,7 +2222,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
                 <th>OKLCH (L% · C · H°)</th>
                 <th>WCAG / bg</th>
                 <th>WCAG / line</th>
-                <th>APCA |Lc|</th>
+                <th>OKLab |ΔL|</th>
               </tr>
             </thead>
             <tbody id="audit-tbody"></tbody>
@@ -2254,7 +2255,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
     </section>
 
     <footer class="foot">
-      <span>Every color synthesized in OKLCH &amp; verified against WCAG 2.1, APCA-W3, CIEDE2000 &amp; Machado et al. (2009) dichromacy matrices. Independent university-inspired color themes with zero official institutional affiliation.</span>
+      <span>Every color synthesized in OKLCH &amp; verified against WCAG 2.1, OKLab |ΔL|, CIEDE2000 &amp; Machado et al. (2009) dichromacy matrices. Independent university-inspired color themes with zero official institutional affiliation.</span>
       <span id="footer-links"></span>
     </footer>
   </div>
@@ -2334,20 +2335,8 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
         const l1 = relLum(h1), l2 = relLum(h2);
         return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       }
-      function apcaLc(txtHex, bgHex) {
-        const lin = (h) => hexToRgb(h).map((c) => Math.pow(c / 255, 2.4));
-        const yOf = ([r, g, b]) => {
-          const y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b;
-          return y > 0.022 ? y : y + Math.pow(0.022 - y, 1.414);
-        };
-        const yt = yOf(lin(txtHex)), yb = yOf(lin(bgHex));
-        if (Math.abs(yb - yt) < 0.0005) return 0;
-        if (yb > yt) {
-          const s = (Math.pow(yb, 0.56) - Math.pow(yt, 0.57)) * 1.14;
-          return s < 0.1 ? 0 : (s - 0.027) * 100;
-        }
-        const s = (Math.pow(yb, 0.65) - Math.pow(yt, 0.62)) * 1.14;
-        return s > -0.1 ? 0 : (s + 0.027) * 100;
+      function oklabDeltaL(txtHex, bgHex) {
+        return hexToOklch(bgHex).L - hexToOklch(txtHex).L;
       }
 
       // --- State ---
@@ -2919,11 +2908,11 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
       } else {
         envWrap.innerHTML =
           '<button type="button" id="btn-share-url" title="Copy permalink to current theme and view state">Share Link</button>' +
-          '<a class="btn-link" href="vscode:extension/idesofmerge.campus-palette" title="Open extension in VS Code">Install in VS Code</a>' +
-          '<a class="btn-link" href="https://github.com/idesofmerge/campus-palette" target="_blank" rel="noopener">GitHub ↗</a>';
+          '<a class="btn-link" href="https://github.com/IDEsOfMerge/campus-palette/releases/latest" target="_blank" rel="noopener noreferrer" title="Download latest .vsix release from GitHub">Download .vsix ↗</a>' +
+          '<a class="btn-link" href="https://github.com/IDEsOfMerge/campus-palette" target="_blank" rel="noopener noreferrer">GitHub ↗</a>';
         footLinks.innerHTML =
-          '<a href="https://github.com/idesofmerge/campus-palette#color-science" target="_blank" rel="noopener">Color-Science Write-Up</a> · ' +
-          '<a href="https://github.com/idesofmerge/campus-palette" target="_blank" rel="noopener">MIT License</a>';
+          '<a href="https://github.com/IDEsOfMerge/campus-palette#color-science" target="_blank" rel="noopener noreferrer">Color-Science Write-Up</a> · ' +
+          '<a href="https://github.com/IDEsOfMerge/campus-palette" target="_blank" rel="noopener noreferrer">MIT License</a>';
 
         document.getElementById('btn-share-url').addEventListener('click', () => {
           const url = window.location.href.split('#')[0] + buildShareHash();
@@ -3072,11 +3061,11 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
         }
         if (lang === 'sql') {
           return [
-            sp(c.fgComment, '-- Institutional research warehouse · WCAG &amp; APCA contrast audit', 'font-style:italic'),
+            sp(c.fgComment, '-- Institutional research warehouse · WCAG &amp; OKLab contrast audit', 'font-style:italic'),
             sp(c.accentKeyword, 'WITH', 'font-weight:700') + ' ' + sp(c.accentType, 'campus_audit', 'font-weight:700') + ' ' + sp(c.accentKeyword, 'AS', 'font-weight:700') + ' ' + sp(c.fgPunct, '('),
             '  ' + sp(c.accentKeyword, 'SELECT', 'font-weight:700') + ' ' + sp(c.fgProperty, 'slug') + sp(c.fgPunct, ', ') + sp(c.fgProperty, 'university') + sp(c.fgPunct, ', ') + sp(c.fgProperty, 'grouping') + sp(c.fgPunct, ', ') + sp(c.fgProperty, 'founded_year') + sp(c.fgPunct, ','),
             '         ' + sp(c.accentFunction, 'ROUND') + sp(c.fgPunct, '(') + sp(c.accentFunction, 'MIN') + sp(c.fgPunct, '(') + sp(c.fgProperty, 'wcag_ratio') + sp(c.fgPunct, '), ') + sp(c.accentNumber, '2') + sp(c.fgPunct, ') ') + sp(c.accentKeyword, 'AS', 'font-weight:700') + ' ' + sp(c.fgVariable, 'syntax_floor') + sp(c.fgPunct, ','),
-            '         ' + sp(c.accentFunction, 'ROUND') + sp(c.fgPunct, '(') + sp(c.accentFunction, 'AVG') + sp(c.fgPunct, '(') + sp(c.fgProperty, 'apca_lc') + sp(c.fgPunct, '), ') + sp(c.accentNumber, '1') + sp(c.fgPunct, ') ') + sp(c.accentKeyword, 'AS', 'font-weight:700') + ' ' + sp(c.fgVariable, 'mean_lc'),
+            '         ' + sp(c.accentFunction, 'ROUND') + sp(c.fgPunct, '(') + sp(c.accentFunction, 'AVG') + sp(c.fgPunct, '(') + sp(c.fgProperty, 'oklab_dl') + sp(c.fgPunct, '), ') + sp(c.accentNumber, '3') + sp(c.fgPunct, ') ') + sp(c.accentKeyword, 'AS', 'font-weight:700') + ' ' + sp(c.fgVariable, 'mean_dl'),
             '  ' + sp(c.accentKeyword, 'FROM', 'font-weight:700') + ' ' + sp(c.accentNamespace, 'colorimetry') + sp(c.fgPunct, '.') + sp(c.accentType, 'campus_tokens', 'font-weight:700'),
             '  ' + sp(c.accentKeyword, 'WHERE', 'font-weight:700') + ' ' + sp(c.fgProperty, 'country') + ' ' + sp(c.fgPunct, '=') + ' ' + sp(c.accentString, "'" + escHtml(th.country) + "'") + ' ' + sp(c.accentKeyword, 'AND', 'font-weight:700') + ' ' + sp(c.fgProperty, 'mode') + ' ' + sp(c.fgPunct, '=') + ' ' + sp(c.accentString, "'" + escHtml(th.mode) + "'"),
             '  ' + sp(c.accentKeyword, 'GROUP BY', 'font-weight:700') + ' ' + sp(c.accentNumber, '1') + sp(c.fgPunct, ', ') + sp(c.accentNumber, '2') + sp(c.fgPunct, ', ') + sp(c.accentNumber, '3') + sp(c.fgPunct, ', ') + sp(c.accentNumber, '4'),
@@ -3303,7 +3292,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
         card.appendChild(pre);
 
         const fgW = wcag(sim.fg, sim.bg).toFixed(2);
-        const fgLc = Math.abs(apcaLc(sim.fg, sim.bg)).toFixed(1);
+        const fgDl = Math.abs(oklabDeltaL(sim.fg, sim.bg)).toFixed(3);
         const crit = computeMinCritDe(sim);
         const cvdText = 'Min ΔE*ab ' + crit.minCritDe.toFixed(1) + ' (' + crit.minPairNames + ')';
 
@@ -3314,7 +3303,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
         metrics.style.color = sim.fgSecondary;
         metrics.innerHTML =
           '<span>WCAG fg/bg <strong style="color:' + sim.fg + '">' + fgW + ':1</strong></span>' +
-          '<span>APCA |Lc| <strong style="color:' + sim.fg + '">' + fgLc + '</strong></span>' +
+          '<span>OKLab |ΔL| <strong style="color:' + sim.fg + '">' + fgDl + '</strong></span>' +
           '<span style="color:' + sim.accentType + '">' + escHtml(cvdText) + '</span>';
         card.appendChild(metrics);
 
@@ -4206,11 +4195,11 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
 
         const fgWNum = wcag(c.fg, c.bg);
         const fgW = fgWNum.toFixed(2);
-        const fgLcNum = Math.abs(apcaLc(c.fg, c.bg));
-        const fgLc = fgLcNum.toFixed(1);
+        const fgDlNum = Math.abs(oklabDeltaL(c.fg, c.bg));
+        const fgDl = fgDlNum.toFixed(3);
         document.getElementById('wb-console-lines').innerHTML =
           '<div><span style="color:' + c.accentKeyword + ';font-weight:700">&gt;</span> <span style="color:' + c.accentFunction + '">audit_campus_palette</span><span style="color:' + c.fgPunct + '">(</span><span style="color:' + c.accentString + '">"' + escHtml(th.slug) + '"</span><span style="color:' + c.fgPunct + '">)</span></div>' +
-          '<div style="color:' + c.fgSecondary + ';margin-top:2px">✔ fg/bg = <span style="color:' + c.accentNumber + '">' + fgW + ':1</span> (APCA |Lc| <span style="color:' + c.accentNumber + '">' + fgLc + '</span>) · min critical pair ΔE*ab = <span style="color:' + c.accentType + '">' + minCritDe.toFixed(1) + '</span> (' + escHtml(minPairNames) + ')</div>';
+          '<div style="color:' + c.fgSecondary + ';margin-top:2px">✔ fg/bg = <span style="color:' + c.accentNumber + '">' + fgW + ':1</span> (OKLab |ΔL| <span style="color:' + c.accentNumber + '">' + fgDl + '</span>) · min critical pair ΔE*ab = <span style="color:' + c.accentType + '">' + minCritDe.toFixed(1) + '</span> (' + escHtml(minPairNames) + ')</div>';
 
         const ansiOrder = [
           'black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
@@ -4235,7 +4224,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
         sb.style.backgroundColor = c.accentStatusBar;
         sb.style.color = relLum(c.accentStatusBar) > 0.24 ? '#11161C' : '#F6F7FA';
         document.getElementById('sb-cvd-gate').textContent = 'Critical CVD min ΔE*ab: ' + minCritDe.toFixed(1);
-        document.getElementById('sb-contrast').textContent = 'WCAG ' + fgW + ':1 · |Lc| ' + fgLc;
+        document.getElementById('sb-contrast').textContent = 'WCAG ' + fgW + ':1 · |ΔL| ' + fgDl;
         document.getElementById('sb-label').textContent = th.label;
 
         // Audit Table + Metrics Drawer KPIs
@@ -4249,7 +4238,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
           const ok = hexToOklch(hex);
           const wBg = wcag(hex, c.bg);
           const wLine = wcag(hex, c.bgLine);
-          const lc = Math.abs(apcaLc(hex, c.bg));
+          const dl = Math.abs(oklabDeltaL(hex, c.bg));
           if (wBg < minRoleW) {
             minRoleW = wBg;
             minRoleName = roleLabel;
@@ -4265,7 +4254,7 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
             '<td>' + (ok.L * 100).toFixed(1) + '% · ' + ok.C.toFixed(3) + ' · ' + ok.H.toFixed(0) + '°</td>' +
             '<td><strong>' + wBg.toFixed(2) + ':1</strong></td>' +
             '<td>' + wLine.toFixed(2) + ':1</td>' +
-            '<td>' + lc.toFixed(1) + '</td>';
+            '<td>' + dl.toFixed(3) + '</td>';
           tr.addEventListener('click', () => copyText(hex, 'Copied ' + roleLabel + ' (' + hex + ')'));
           tbody.appendChild(tr);
         });
@@ -4273,9 +4262,9 @@ function buildHtml({ dataset, campusGroups, mdsMeta, target }) {
         document.getElementById('kpi-wcag').textContent = fgW + ':1';
         document.getElementById('kpi-wcag-sub').textContent =
           (fgWNum >= 7.0 ? 'WCAG AAA (≥ 7:1)' : 'WCAG AA (≥ 4.5:1)') + ' · Comment ' + wcag(c.fgComment, c.bg).toFixed(2) + ':1';
-        document.getElementById('kpi-apca').textContent = '|Lc| ' + fgLc;
-        document.getElementById('kpi-apca-sub').textContent =
-          (fgLcNum >= 75 ? 'Body-copy fluent (≥ 75)' : 'Readable (≥ 60)') + ' · ' + (isLightShell ? 'Dark-on-Light' : 'Light-on-Dark');
+        document.getElementById('kpi-deltal').textContent = '|ΔL| ' + fgDl;
+        document.getElementById('kpi-deltal-sub').textContent =
+          (fgDlNum >= 0.62 ? 'High separation (≥ 0.62)' : 'Readable (≥ 0.45)') + ' · ' + (isLightShell ? 'Dark-on-Light' : 'Light-on-Dark');
         document.getElementById('kpi-floor').textContent = minRoleW.toFixed(2) + ':1';
         document.getElementById('kpi-floor-sub').textContent = passCount + '/' + AUDIT_ROLES.length + ' roles ≥ 4.5:1 · Tightest: ' + minRoleName;
         document.getElementById('kpi-cvd').textContent = 'ΔE*ab ' + minCritDe.toFixed(1);

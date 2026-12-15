@@ -441,7 +441,7 @@ def build_pipeline_svg(mode: str) -> str:
   <text x="{val_x + val_w - 42:.1f}" y="{val_y + 17.5:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" font-weight="700" letter-spacing="0.5" fill="{a_val["fg"]}">AUDIT GATE</text>
   <text x="{val_x + 13:.1f}" y="{val_y + 33:.1f}" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" fill="{t["text"]}">scripts/validate.js</text>
   <line x1="{val_x + 13:.1f}" y1="{val_y + 42:.1f}" x2="{val_x + val_w - 12:.1f}" y2="{val_y + 42:.1f}" stroke="{t["border_soft"]}" stroke-width="1"/>
-  <text x="{val_x + 13:.1f}" y="{val_y + 58:.1f}" font-family="{FONT_SANS}" font-size="9.8" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> 2,400/2,400 WCAG AA + APCA</text>
+  <text x="{val_x + 13:.1f}" y="{val_y + 58:.1f}" font-family="{FONT_SANS}" font-size="9.8" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> 2,400/2,400 WCAG AA + OKLab |ΔL|</text>
   <text x="{val_x + 13:.1f}" y="{val_y + 74:.1f}" font-family="{FONT_SANS}" font-size="9.8" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> CIEDE2000 · 0 CVD warnings</text>
   <text x="{val_x + 13:.1f}" y="{val_y + 90:.1f}" font-family="{FONT_SANS}" font-size="9.8" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> Zero-CDN Static Explorer CSP</text>
   <text x="{val_x + 13:.1f}" y="{val_y + 106:.1f}" font-family="{FONT_SANS}" font-size="9.8" fill="{t["text_sub"]}"><tspan fill="{green_c}" font-weight="700">✓</tspan> 18,240 Positron keys (152×120)</text>
@@ -523,7 +523,7 @@ def build_pipeline_svg(mode: str) -> str:
 {mini_sw}
 
 {box_card(c2_x, 96, c2_w, 76, "generate-themes.js", ["OKLCH perceptual mixing", "& 152 Positron keys/theme"], "sapphire", tag="SCRIPTS")}
-{box_card(c2_x, 202, c2_w, 76, "color-science.js", ["OKLCH · WCAG · APCA", "CIEDE2000 · Machado CVD"], "violet", tag="SHARED")}
+{box_card(c2_x, 202, c2_w, 76, "color-science.js", ["OKLCH · WCAG · OKLab |ΔL|", "CIEDE2000 · Machado CVD"], "violet", tag="SHARED")}
 {box_card(c2_x, 304, c2_w, 76, "generate-explorer.js", ["Zero-CDN self-contained", "static HTML explorers"], "teal", tag="SCRIPTS")}
 
 {artifact_card(c3_x, 92,  c3_w, 44, "theme-metadata.json", "university · group · brandUrl", "gold")}

@@ -89,7 +89,7 @@ function main() {
       const oklch = cs.hexToOklch(hex);
       const lab = cs.hexToLab(hex);
       const wcag = cs.contrastRatio(hex, t.bg);
-      const lc = cs.apcaContrast(hex, t.bg);
+      const dl = cs.oklabDeltaL(hex, t.bg);
       roleLabs[role] = lab;
       if (kind === 'syntax') {
         sumL += oklch.L;
@@ -101,7 +101,7 @@ function main() {
         oklch.L.toFixed(5), oklch.C.toFixed(5), oklch.h.toFixed(2),
         oklab.a.toFixed(5), oklab.b.toFixed(5),
         lab.L.toFixed(3), lab.a.toFixed(3), lab.b.toFixed(3),
-        wcag.toFixed(2), lc.toFixed(1),
+        wcag.toFixed(2), dl.toFixed(4),
       ]);
     };
 
@@ -113,7 +113,7 @@ function main() {
       p.slug, p.university, p.shortName, p.group, p.country, p.city, p.year, p.brandUrl || '', t.mode,
       t.bg.toUpperCase(), t.fg.toUpperCase(),
       t.accentKeyword.toUpperCase(), t.accentCursor.toUpperCase(), t.accentStatusBar.toUpperCase(),
-      m.fgBg.toFixed(2), m.fgLc.toFixed(1), m.commentBg.toFixed(2),
+      m.fgBg.toFixed(2), m.fgDeltaL.toFixed(3), m.commentBg.toFixed(2),
       m.minSyntaxCr.toFixed(2), m.minSyntaxRole,
       (sumL / SYNTAX_ROLES.length).toFixed(4),
       (sumC / SYNTAX_ROLES.length).toFixed(4),
@@ -210,7 +210,7 @@ function main() {
   const r1 = writeCsv('themes_summary.csv', [
     'theme_slug', 'university', 'short_name', 'group', 'country', 'city', 'year', 'brand_url', 'mode',
     'bg', 'fg', 'accent_keyword', 'accent_cursor', 'accent_status_bar',
-    'fg_bg_wcag', 'fg_bg_apca_lc', 'comment_bg_wcag', 'min_syntax_wcag', 'min_syntax_role',
+    'fg_bg_wcag', 'fg_bg_oklab_dl', 'comment_bg_wcag', 'min_syntax_wcag', 'min_syntax_role',
     'mean_syntax_oklch_L', 'mean_syntax_oklch_C', 'cvd_severe_count', 'cvd_warning_count',
   ], summaryRows);
 
@@ -218,7 +218,7 @@ function main() {
     'theme_slug', 'university', 'short_name', 'group', 'country', 'city', 'year', 'mode',
     'role', 'role_kind', 'hex',
     'oklch_L', 'oklch_C', 'oklch_h', 'oklab_a', 'oklab_b',
-    'cie_L', 'cie_a', 'cie_b', 'wcag_bg', 'apca_lc',
+    'cie_L', 'cie_a', 'cie_b', 'wcag_bg', 'oklab_dl',
   ], tokenRows);
 
   const r3 = writeCsv('pairwise_distances.csv', [

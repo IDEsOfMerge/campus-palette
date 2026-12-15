@@ -2,4 +2,4 @@ blank_issues_enabled: true
 contact_links:
   - name: Live Interactive Workbench & Colorimetry Explorer
     url: https://idesofmerge.github.io/campus-palette/
-    about: Preview all 80 Light & Dark university themes, inspect OKLCH/WCAG/APCA metrics, and test protanopia/deuteranopia/tritanopia simulations before opening a request.
+    about: Preview all 120 Light & Dark university themes, inspect OKLCH/WCAG/OKLab |ΔL| metrics, and test protanopia/deuteranopia/tritanopia simulations before opening a request.

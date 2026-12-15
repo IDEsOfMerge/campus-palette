@@ -6,11 +6,11 @@
 //   1. Strict JSON parsing of package.json, theme-metadata.json, and themes/*.json
 //   2. Exact 120-theme count across palettes/, themes/, package.json, and theme-metadata.json
 //   3. Schema validation of contributes.commands, contributes.configuration,
-//      keywords <= 30, zero runtime dependencies, theme-metadata.json (incl. brandUrl), and palettes/*.js
+//      effective vsce <Tags> <= 30, zero runtime dependencies, theme-metadata.json (incl. brandUrl), and palettes/*.js
 //   4. Valid #RRGGBB / #RRGGBBAA hex syntax on every theme color key
 //   5. Every `positron*` color key drawn strictly from Positron's 152 confirmed keys
 //      (src/vs/workbench/common/theme.ts on posit-dev/positron)
-//   6. Multi-gate colorimetric audit (WCAG 2.1, APCA, CIEDE2000, CVD) with 0 errors AND 0 warnings
+//   6. Multi-gate colorimetric audit (WCAG 2.1, OKLab |ΔL|, CIEDE2000, CVD) with 0 errors AND 0 warnings
 //   7. Existence of icon.png, assets/walkthrough/*.md, zero-CDN Explorer bundles,
 //      and non-empty site/og-preview.png
 // Run with: node scripts/validate.js
@@ -27,8 +27,107 @@ const META_JSON = path.join(ROOT_DIR, 'theme-metadata.json');
 
 const EXPECTED_THEME_COUNT = 120;
 const EXPECTED_NEIGHBOR_COUNT = 6;
-const MAX_KEYWORDS = 30;
+const MAX_EFFECTIVE_TAGS = 30;
 const HTTPS_URL_RE = /^https:\/\/[^\s]+$/;
+
+// Exact TagsProcessor.Keywords map from @vscode/vsce@4.1.1 (out/package.js)
+const VSCE_DESCRIPTION_KEYWORDS = {
+  git: ['git'],
+  npm: ['node'],
+  spell: ['markdown'],
+  bootstrap: ['bootstrap'],
+  lint: ['linters'],
+  linting: ['linters'],
+  react: ['javascript'],
+  js: ['javascript'],
+  node: ['javascript', 'node'],
+  'c++': ['c++'],
+  Cplusplus: ['c++'],
+  xml: ['xml'],
+  angular: ['javascript'],
+  jquery: ['javascript'],
+  php: ['php'],
+  python: ['python'],
+  latex: ['latex'],
+  ruby: ['ruby'],
+  java: ['java'],
+  erlang: ['erlang'],
+  sql: ['sql'],
+  nodejs: ['node'],
+  'c#': ['c#'],
+  css: ['css'],
+  javascript: ['javascript'],
+  ftp: ['ftp'],
+  haskell: ['haskell'],
+  unity: ['unity'],
+  terminal: ['terminal'],
+  powershell: ['powershell'],
+  laravel: ['laravel'],
+  meteor: ['meteor'],
+  emmet: ['emmet'],
+  eslint: ['linters'],
+  tfs: ['tfs'],
+  rust: ['rust'],
+};
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function computeEffectiveVsceTags(manifest) {
+  const keywords = Array.isArray(manifest.keywords) ? manifest.keywords : [];
+  const contributes = manifest.contributes || {};
+  const doesContribute = (...props) => {
+    let obj = contributes;
+    for (const prop of props) {
+      if (!obj) return false;
+      obj = obj[prop];
+    }
+    return Boolean(obj && obj.length > 0);
+  };
+
+  const colorThemes = doesContribute('themes') ? ['theme', 'color-theme'] : [];
+  const iconThemes = doesContribute('iconThemes') ? ['theme', 'icon-theme'] : [];
+  const productIconThemes = doesContribute('productIconThemes') ? ['theme', 'product-icon-theme'] : [];
+  const snippets = doesContribute('snippets') ? ['snippet'] : [];
+  const keybindings = doesContribute('keybindings') ? ['keybindings'] : [];
+  const debuggers = doesContribute('debuggers') ? ['debuggers'] : [];
+  const json = doesContribute('jsonValidation') ? ['json'] : [];
+  const remoteMenu = doesContribute('menus', 'statusBar/remoteIndicator') ? ['remote-menu'] : [];
+  const chatParticipants = doesContribute('chatParticipants') ? ['chat-participant'] : [];
+  const languageModelTools = doesContribute('languageModelTools') ? ['tools', 'language-model-tools'] : [];
+  const languageModels = doesContribute('languageModelChatProviders') ? ['language-models'] : [];
+  const mcp = doesContribute('modelContextServerCollections') ? ['mcp', 'language-model-tools'] : [];
+
+  const description = typeof manifest.description === 'string' ? manifest.description : '';
+  const descriptionKeywords = Object.keys(VSCE_DESCRIPTION_KEYWORDS).reduce(
+    (acc, k) =>
+      acc.concat(
+        new RegExp(`\\b(?:${escapeRegExp(k)})(?!\\w)`, 'gi').test(description)
+          ? VSCE_DESCRIPTION_KEYWORDS[k]
+          : []
+      ),
+    []
+  );
+
+  const tags = new Set([
+    ...keywords,
+    ...colorThemes,
+    ...iconThemes,
+    ...productIconThemes,
+    ...snippets,
+    ...keybindings,
+    ...debuggers,
+    ...json,
+    ...remoteMenu,
+    ...chatParticipants,
+    ...languageModelTools,
+    ...languageModels,
+    ...mcp,
+    ...descriptionKeywords,
+  ]);
+  return [...tags].filter((tag) => Boolean(tag));
+}
 
 const VALID_GROUPS = new Set([
   'Ivy League',
@@ -108,11 +207,16 @@ function main() {
     fail(`theme-metadata.json has ${meta?.length} entries, expected ${EXPECTED_THEME_COUNT}`);
   }
 
-  // Verify package.json keywords limit (vsce enforces <= 30) and zero runtime dependencies
+  // Verify package.json effective @vscode/vsce <Tags> limit (vsce enforces <= 30 after
+  // combining keywords, contribution tags, and description keyword matches) and zero runtime deps
   if (!Array.isArray(pkg.keywords) || pkg.keywords.length === 0) {
     fail('package.json keywords must be a non-empty array');
-  } else if (pkg.keywords.length > MAX_KEYWORDS) {
-    fail(`package.json keywords has ${pkg.keywords.length} entries, exceeds VSCE max of ${MAX_KEYWORDS}`);
+  }
+  const effectiveTags = computeEffectiveVsceTags(pkg);
+  if (effectiveTags.length > MAX_EFFECTIVE_TAGS) {
+    fail(
+      `package.json effective vsce <Tags> has ${effectiveTags.length} entries (max ${MAX_EFFECTIVE_TAGS}): ${effectiveTags.join(', ')}`
+    );
   }
   if (pkg.dependencies && Object.keys(pkg.dependencies).length > 0) {
     fail(`package.json must have zero runtime dependencies, found: ${Object.keys(pkg.dependencies).join(', ')}`);
@@ -236,7 +340,7 @@ function main() {
       if (!entry.metrics || typeof entry.metrics !== 'object' || Array.isArray(entry.metrics)) {
         fail(`theme-metadata.json[${idx}] ("${entry.slug || ''}") missing object "metrics"`);
       } else {
-        for (const numField of ['fgBg', 'fgLc', 'commentBg', 'sidebarFgBg', 'minSyntaxCr', 'severeCvdCount']) {
+        for (const numField of ['fgBg', 'fgDeltaL', 'commentBg', 'sidebarFgBg', 'minSyntaxCr', 'severeCvdCount']) {
           if (typeof entry.metrics[numField] !== 'number' || !Number.isFinite(entry.metrics[numField])) {
             fail(`theme-metadata.json[${idx}] ("${entry.slug || ''}") metrics.${numField} must be a finite number`);
           }
@@ -436,8 +540,12 @@ function main() {
       continue;
     }
     const html = fs.readFileSync(abs, 'utf8');
-    // Strict zero-CDN compliance (no external script, stylesheet, or image URLs)
-    if (/<(?:script|link|img)\b[^>]+(?:src|href)=["']https?:\/\//i.test(html)) {
+    // Strict zero-CDN compliance (no external script, stylesheet, icon, or image URLs;
+    // non-fetching <link rel="canonical"> SEO metadata tag is permitted on web target)
+    if (
+      /<(?:script|img)\b[^>]+(?:src|href)=["']https?:\/\//i.test(html) ||
+      /<link\b(?![^>]*\brel=["']canonical["'])[^>]+href=["']https?:\/\//i.test(html)
+    ) {
       fail(`${target.rel}: contains external HTTP(S) script/stylesheet/image URL; Explorer must be 100% self-contained`);
     }
     if (target.requirePlaceholders) {
@@ -471,7 +579,7 @@ function main() {
 
   if (process.exitCode !== 1) {
     console.log(
-      `OK: ${themeFiles.length} theme files valid, ${totalPositronKeys} positron* key usages verified, Explorer bundles verified, all WCAG/APCA/CIEDE2000/CVD gates clear (0 errors, 0 warnings).`
+      `OK: ${themeFiles.length} theme files valid, ${totalPositronKeys} positron* key usages verified, ${effectiveTags.length}/${MAX_EFFECTIVE_TAGS} vsce tags, Explorer bundles verified, all WCAG/OKLab |ΔL|/CIEDE2000/CVD gates clear (0 errors, 0 warnings).`
     );
   }
 }
@@ -483,6 +591,9 @@ if (require.main === module) {
 module.exports = {
   EXPECTED_THEME_COUNT,
   EXPECTED_NEIGHBOR_COUNT,
+  MAX_EFFECTIVE_TAGS,
+  VSCE_DESCRIPTION_KEYWORDS,
+  computeEffectiveVsceTags,
   VALID_GROUPS,
   VALID_COUNTRIES,
   CONFIRMED_POSITRON_KEYS,

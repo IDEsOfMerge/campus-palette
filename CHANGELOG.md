@@ -4,6 +4,26 @@ All notable changes to **Campus Palette** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] — 2026-12-15
+
+### Added
+- **Colorimetry Attribution (`THIRD_PARTY_NOTICES.md`)**: Documented all four permissively licensed and published color-science models implemented from scratch — Björn Ottosson's OKLab / OKLCH (2020, Public Domain / MIT), W3C WCAG 2.1, CIE / Sharma, Wu & Dalal CIEDE2000 (2005), and Machado, Oliveira & Fernandes (2009) CVD simulation matrices.
+- **Exact `@vscode/vsce` Effective-Tags Validator**: Upgraded `scripts/validate.js` to compute effective VSIX `<Tags>` using `@vscode/vsce@4.1.1`'s exact `TagsProcessor` rules (`keywords` + contribution tags + 36 description-keyword matchers, deduplicated via `Set`, asserted `<= 30`).
+- **SEO & Web Explorer Polish**: Added `<link rel="canonical" href="https://idesofmerge.github.io/campus-palette/" />` to `site/index.html` and updated `package.json` `"homepage"` to the live GitHub Pages Explorer.
+
+### Changed
+- **Pure-MIT License Hygiene — Replaced APCA-W3 with Polarity-Aware OKLab `|ΔL|`**:
+  - Replaced `apcaContrast` with `oklabDeltaL(fgHex, bgHex)` (`hexToOklch(bgHex).L - hexToOklch(fgHex).L`) in `scripts/color-science.js`, enforcing `|ΔL| >= 0.62` (catalog measured range: `0.705`–`0.758`) with zero changes to any of the 120 shipped theme hex palettes.
+  - Updated `theme-metadata.json` (`metrics.fgDeltaL`), `analysis/data/{themes_summary,tokens_long}.csv` (`fg_bg_oklab_dl` / `oklab_dl`), Interactive Explorer live KPI/table/compare readouts, README metrics & banners, walkthroughs, build-pipeline diagrams, showcase GIF, and unit tests.
+- **Marketplace & VSIX Packaging Hardening**:
+  - Added `"extensionKind": ["ui", "workspace"]` and aligned `"engines.vscode"` to `"^1.90.0"` in `package.json`.
+  - Trimmed `package.json` `keywords` from 29 to 27 so total effective `@vscode/vsce` `<Tags>` stays strictly `<= 30` (29 tags).
+  - Updated `campusPalette.showStatusBarItem` to a `"string"` enum (`"always"`, `"whenActive"`, `"never"`, default `"always"`) while preserving legacy boolean fallback in `extension.js`.
+  - Rewrote all 6 `<source srcset="assets/...">` URLs in `README.md` to absolute `raw.githubusercontent.com` URLs so Marketplace/VSIX renders `<picture>` media reliably, updated Install instructions and Explorer CTA to lead with direct GitHub Releases `.vsix` downloads (marking VS Code Marketplace / Open VSX as Coming Soon), fixed lowercase `github.com/idesofmerge/...` links to `IDEsOfMerge`, and removed unused `docs/**` and `.agents/**` entries from `.vscodeignore`.
+- **Issue Templates & CI Supply-Chain Hardening**:
+  - Updated `.github/ISSUE_TEMPLATE/config.yml` (`80` → `120` themes) and `university-request.yml` (replaced shipped CMU/Edinburgh examples with unshipped universities and updated grouping names to `Liberal Arts & Independent` / `Global Universities`).
+  - Added least-privilege `permissions: { contents: read }` to `build.yml`, removed stale private-repo notice from `pages.yml`, and pinned all GitHub Actions to full commit SHAs plus `@vscode/vsce@4.1.1` and `ovsx@1.5.0` across all workflows.
+
 ## [1.1.1] — 2026-12-09
 
 ### Changed

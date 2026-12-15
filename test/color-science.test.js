@@ -250,7 +250,7 @@ describe('color-science: hexToLab, deltaE76 & deltaE00Hex', () => {
   });
 });
 
-describe('color-science: contrastRatio (WCAG 2.1) & apcaContrast', () => {
+describe('color-science: contrastRatio (WCAG 2.1) & oklabDeltaL', () => {
   it('returns 21 for pure white vs black, 1 for identical colors, and obeys symmetry & monotonicity', () => {
     assert.equal(cs.contrastRatio('#FFFFFF', '#000000'), 21);
     assert.equal(cs.contrastRatio('#000000', '#FFFFFF'), 21);
@@ -267,18 +267,18 @@ describe('color-science: contrastRatio (WCAG 2.1) & apcaContrast', () => {
     }
   });
 
-  it('computes polarity-aware APCA Lc values with 0 for identical colors and |Lc| > 100 for black/white', () => {
-    const darkOnLight = cs.apcaContrast('#1D1714', '#F7F1EE');
-    const lightOnDark = cs.apcaContrast('#F0E0E0', '#1F1414');
-    assert.ok(darkOnLight > 0);
-    assert.ok(lightOnDark < 0);
+  it('computes polarity-aware OKLab ΔL values with 0 for identical colors and ±1 for black/white', () => {
+    const darkOnLight = cs.oklabDeltaL('#1D1714', '#F7F1EE');
+    const lightOnDark = cs.oklabDeltaL('#F0E0E0', '#1F1414');
+    assert.ok(darkOnLight > 0.62);
+    assert.ok(lightOnDark < -0.62);
 
     for (const hex of ['#000000', '#444444', '#808080', '#F7F1EE', '#FFFFFF']) {
-      assert.equal(cs.apcaContrast(hex, hex), 0);
+      assert.equal(cs.oklabDeltaL(hex, hex), 0);
     }
 
-    assert.ok(cs.apcaContrast('#000000', '#FFFFFF') > 100);
-    assert.ok(cs.apcaContrast('#FFFFFF', '#000000') < -100);
+    assert.ok(Math.abs(cs.oklabDeltaL('#000000', '#FFFFFF') - 1) < 1e-4);
+    assert.ok(Math.abs(cs.oklabDeltaL('#FFFFFF', '#000000') + 1) < 1e-4);
   });
 
   it('readableTextOn selects accessible text and falls back to #000000/#FFFFFF when custom candidates fail', () => {
@@ -370,7 +370,7 @@ describe('color-science: auditPalette across all 120 shipped palettes', () => {
       assert.deepEqual(result.errors, [], `${slug} errors: ${result.errors.join('; ')}`);
       assert.deepEqual(result.warnings, [], `${slug} warnings: ${result.warnings.join('; ')}`);
       assert.ok(result.metrics.fgBg >= 7.0, `${slug} fgBg ${result.metrics.fgBg} < 7.0`);
-      assert.ok(result.metrics.fgLc >= 70, `${slug} fgLc ${result.metrics.fgLc} < 70`);
+      assert.ok(result.metrics.fgDeltaL >= 0.62, `${slug} fgDeltaL ${result.metrics.fgDeltaL} < 0.62`);
       assert.ok(result.metrics.commentBg >= 4.5, `${slug} commentBg ${result.metrics.commentBg} < 4.5`);
       assert.ok(result.metrics.minSyntaxCr >= 4.5, `${slug} minSyntaxCr ${result.metrics.minSyntaxCr} < 4.5`);
       assert.equal(result.metrics.severeCvdCount, 0, `${slug} severeCvdCount should be 0`);
@@ -380,13 +380,13 @@ describe('color-science: auditPalette across all 120 shipped palettes', () => {
     assert.equal(darkCount, 60);
   });
 
-  it('rejects synthetic palettes violating each WCAG, APCA, ANSI, CIEDE2000 & surface gate', () => {
+  it('rejects synthetic palettes violating each WCAG, OKLab |ΔL|, ANSI, CIEDE2000 & surface gate', () => {
     const lowContrast = clonePalette(loadPalette('harvard-light'));
     lowContrast.slug = 'synthetic-low-contrast';
     lowContrast.tokens.fg = '#E5DFDC';
     const lowRes = cs.auditPalette(lowContrast);
     assert.ok(lowRes.errors.some((m) => m.includes('primary fg/bg contrast') && m.includes('< 7:1')));
-    assert.ok(lowRes.errors.some((m) => m.includes('APCA |Lc|')));
+    assert.ok(lowRes.errors.some((m) => m.includes('OKLab |ΔL|') && m.includes('< 0.62')));
 
     const weakComment = clonePalette(loadPalette('harvard-light'));
     weakComment.slug = 'synthetic-weak-comment';

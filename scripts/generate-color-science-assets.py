@@ -292,7 +292,7 @@ def load_all_data():
         tokens = list(csv.DictReader(f))
     for r in tokens:
         r["year"] = int(r["year"])
-        for col in ("oklch_L", "oklch_C", "oklch_h", "oklab_a", "oklab_b", "cie_L", "cie_a", "cie_b", "wcag_bg", "apca_lc"):
+        for col in ("oklch_L", "oklch_C", "oklch_h", "oklab_a", "oklab_b", "cie_L", "cie_a", "cie_b", "wcag_bg", "oklab_dl"):
             r[col] = float(r[col])
 
     with open(DATA_DIR / "pairwise_distances.csv", "r", encoding="utf-8") as f:

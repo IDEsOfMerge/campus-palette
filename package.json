@@ -1,8 +1,8 @@
 {
   "name": "campus-palette",
   "displayName": "Campus Palette",
-  "description": "120 university-inspired Light & Dark color themes for VS Code & Positron across 60 iconic US, Canadian & global campuses, engineered in OKLCH with verified WCAG 2.1 AA, APCA, CIEDE2000 & colorblind safety.",
-  "version": "1.1.1",
+  "description": "120 university-inspired Light & Dark color themes for VS Code & Positron across 60 iconic US, Canadian & global campuses, engineered in OKLCH with verified WCAG 2.1 AA, OKLab |ΔL|, CIEDE2000 & colorblind safety.",
+  "version": "1.1.2",
   "publisher": "idesofmerge",
   "license": "MIT",
   "icon": "icon.png",
@@ -17,9 +17,13 @@
   "bugs": {
     "url": "https://github.com/IDEsOfMerge/campus-palette/issues"
   },
-  "homepage": "https://github.com/IDEsOfMerge/campus-palette",
+  "homepage": "https://idesofmerge.github.io/campus-palette/",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
   "engines": {
-    "vscode": "^1.80.0",
+    "vscode": "^1.90.0",
     "positron": ">=2025.1.0"
   },
   "activationEvents": [
@@ -30,11 +34,9 @@
   ],
   "keywords": [
     "theme",
-    "color theme",
     "university",
     "campus",
     "college",
-    "academic",
     "ivy league",
     "harvard",
     "yale",
@@ -708,9 +710,19 @@
       "title": "Campus Palette",
       "properties": {
         "campusPalette.showStatusBarItem": {
-          "type": "boolean",
-          "default": true,
-          "markdownDescription": "Show or hide the **Campus Palette** university theme quick-picker item in the status bar."
+          "type": "string",
+          "enum": [
+            "always",
+            "whenActive",
+            "never"
+          ],
+          "enumDescriptions": [
+            "Always show the Campus Palette quick-picker item in the status bar.",
+            "Show the status bar item only when a Campus Palette theme is active.",
+            "Hide the Campus Palette status bar item."
+          ],
+          "default": "always",
+          "markdownDescription": "Control when the **Campus Palette** university theme quick-picker item is shown in the status bar (`always`, `whenActive`, or `never`)."
         }
       }
     },
@@ -762,7 +774,7 @@
           {
             "id": "colorScience",
             "title": "Launch the Interactive Theme & Colorimetry Explorer",
-            "description": "Inspect OKLCH coordinates, WCAG 2.1 + APCA contrast, perceptual CIEDE2000 similarity maps, official institutional brand-guideline links, and real-time protanopia/deuteranopia/tritanopia simulations across all 120 themes — and apply any campus straight into your editor.\n[Open Interactive Theme Explorer](command:campusPalette.openExplorer)",
+            "description": "Inspect OKLCH coordinates, WCAG 2.1 + OKLab |ΔL| contrast, perceptual CIEDE2000 similarity maps, official institutional brand-guideline links, and real-time protanopia/deuteranopia/tritanopia simulations across all 120 themes — and apply any campus straight into your editor.\n[Open Interactive Theme Explorer](command:campusPalette.openExplorer)",
             "media": {
               "markdown": "assets/walkthrough/color-science.md"
             },

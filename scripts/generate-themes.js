@@ -4,7 +4,7 @@
 // Dev-only build tool. Expands compact per-university palettes (~42 named
 // tokens + 16 ANSI colors + institutional metadata) into full VS Code /
 // Positron theme JSON files, using OKLCH perceptual color operations and
-// enforcing multi-gate colorimetric validation (WCAG 2.1, APCA, CIEDE2000, CVD).
+// enforcing multi-gate colorimetric validation (WCAG 2.1, OKLab |ΔL|, CIEDE2000, CVD).
 // Not shipped as a runtime dependency of the extension -- the extension itself
 // stays a plain, zero-dependency package (see extension.js). Run with:
 //   node scripts/generate-themes.js
@@ -899,7 +899,7 @@ function main() {
       metrics: m,
     });
     console.log(
-      `generated ${fileName.padEnd(28)} (fg/bg ${m.fgBg.toFixed(2)}:1, Lc ${m.fgLc.toFixed(1)}, comment ${m.commentBg.toFixed(2)}:1, minSyntax ${m.minSyntaxCr.toFixed(2)}:1)`
+      `generated ${fileName.padEnd(28)} (fg/bg ${m.fgBg.toFixed(2)}:1, |ΔL| ${m.fgDeltaL.toFixed(3)}, comment ${m.commentBg.toFixed(2)}:1, minSyntax ${m.minSyntaxCr.toFixed(2)}:1)`
     );
   }
 
@@ -966,7 +966,7 @@ function main() {
     }
     process.exitCode = 1;
   } else {
-    console.log('All perceptual gates passed with 0 errors and 0 warnings (WCAG >= 4.5:1 across all 20 text/syntax roles + ANSI, APCA |Lc|, CIEDE2000 & CVD separation).');
+    console.log('All perceptual gates passed with 0 errors and 0 warnings (WCAG >= 4.5:1 across all 20 text/syntax roles + ANSI, OKLab |ΔL|, CIEDE2000 & CVD separation).');
   }
 }
 

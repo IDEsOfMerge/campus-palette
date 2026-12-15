@@ -263,7 +263,7 @@ def build_banner_svg(mode: str, ribbons: dict) -> str:
   </g>
 
   <text x="480" y="262" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="{text_c}">60 UNIVERSITIES  ·  120 LIGHT &amp; DARK THEMES  ·  VS CODE / POSITRON</text>
-  <text x="480" y="280" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.8" font-weight="500" letter-spacing="1.15" fill="{muted_c}">OKLCH COLORIMETRY  ·  100% WCAG AA  ·  APCA-W3  ·  CIEDE2000  ·  CVD SAFE</text>
+  <text x="480" y="280" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.8" font-weight="500" letter-spacing="1.15" fill="{muted_c}">OKLCH COLORIMETRY  ·  100% WCAG AA  ·  OKLAB |ΔL|  ·  CIEDE2000  ·  CVD SAFE</text>
 </svg>
 '''
 
@@ -383,7 +383,7 @@ def build_og_preview_svg(ribbons: dict) -> str:
   <g>
 {ribbon_full}
   </g>
-  <text x="600" y="564" text-anchor="middle" font-family="{FONT_MONO}" font-size="13.5" font-weight="600" letter-spacing="1.4" fill="{text_mut}">OKLCH SPECTRAL RIBBON · 60 UNIVERSITIES ACROSS 6 COLLEGIATE GROUPINGS · APCA-W3 · CIEDE2000</text>
+  <text x="600" y="564" text-anchor="middle" font-family="{FONT_MONO}" font-size="13.5" font-weight="600" letter-spacing="1.4" fill="{text_mut}">OKLCH SPECTRAL RIBBON · 60 UNIVERSITIES ACROSS 6 COLLEGIATE GROUPINGS · OKLAB |ΔL| · CIEDE2000</text>
 </svg>
 '''
 

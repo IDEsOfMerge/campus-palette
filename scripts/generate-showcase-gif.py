@@ -229,7 +229,7 @@ def build_frame_svg(pal: dict, idx: int, total: int, toggle_target: str = "") ->
     code_lines = [
         [("# Campus Palette — OKLCH perceptual theme engine", cm, "italic")],
         [("from ", kw, "bold"), ("dataclasses ", var, ""), ("import ", kw, "bold"), ("dataclass", ty, "")],
-        [("from ", kw, "bold"), ("color_science ", var, ""), ("import ", kw, "bold"), ("wcag_ratio", fn, ""), (", ", pun, ""), ("apca_lc", fn, ""), (", ", pun, ""), ("cvd_audit", fn, "")],
+        [("from ", kw, "bold"), ("color_science ", var, ""), ("import ", kw, "bold"), ("wcag_ratio", fn, ""), (", ", pun, ""), ("oklab_dl", fn, ""), (", ", pun, ""), ("cvd_audit", fn, "")],
         [],
         [("@dataclass", dec, ""), ("(", pun, ""), ("frozen", par, ""), ("=", pun, ""), ("True", st, "bold"), (")", pun, "")],
         [("class ", kw, "bold"), ("CampusAudit", ty, "bold"), (":", pun, "")],
